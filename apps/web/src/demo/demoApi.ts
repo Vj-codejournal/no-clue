@@ -17,7 +17,7 @@ import {
   type WallDare,
 } from '@by/shared';
 import { fieldCodes } from '../forms.ts';
-import { getState, seeds, update, type DemoDare, type DemoOrder, type DemoState } from './store.ts';
+import { getState, restored, seeds, update, type DemoDare, type DemoOrder, type DemoState } from './store.ts';
 
 /** The website's back end, played by the browser. It keeps the real one's rules. */
 
@@ -100,7 +100,7 @@ const pageOf = <T,>(all: T[], page = 1): Page<T> => ({
 const keys = new Map<string, string>();
 
 const admin: AdminApi = {
-  signedIn: async () => getState().crew,
+  signedIn: () => restored.then(() => getState().crew),
   async signIn() {
     await pause();
     update((old) => ({ ...old, crew: true }));
@@ -152,8 +152,8 @@ const admin: AdminApi = {
 };
 
 export const demoApi: Api = {
-  campaign: async () => campaignFrom(getState()),
-  buyer: async () => buyerFrom(getState()),
+  campaign: () => restored.then(() => campaignFrom(getState())),
+  buyer: () => restored.then(() => buyerFrom(getState())),
 
   async createOrder(input, key) {
     await pause(500);

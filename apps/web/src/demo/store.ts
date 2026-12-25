@@ -70,7 +70,7 @@ export const onDemoChange = (listener: () => void) => {
 };
 
 interface Doc {
-  get(): Promise<{ exists: boolean; data(): unknown }>;
+  get(): Promise<{ exists: boolean; data(): unknown; metadata?: { fromCache?: boolean } }>;
   set(value: object): Promise<void>;
 }
 interface Host {
@@ -117,6 +117,8 @@ async function restore(): Promise<void> {
   if (!db || !user) return;
   const mine = db.doc(`data/users/${await user.id()}/noklu-demo`);
   const saved = await mine.get();
+  // Offline, "nothing saved" may be wrong, so don't write over what could be there.
+  if (!saved.exists && saved.metadata?.fromCache) return;
   const checked = saved.exists ? savedShape.safeParse(saved.data()) : null;
   // Someone already using the page keeps what they see.
   if (checked?.success && !touched) {
@@ -126,4 +128,8 @@ async function restore(): Promise<void> {
   doc = mine;
   if (touched) void save();
 }
-restore().catch(() => {});
+/**
+ * Resolves once the saved demo is in, or soon after when there is none. The page
+ * waits for it, so the saved numbers don't look like a milestone being crossed.
+ */
+export const restored = Promise.race([restore().catch(() => {}), new Promise<void>((done) => setTimeout(done, 1_500))]);

@@ -171,6 +171,10 @@
 }
 @media (min-width: 60rem) and (max-width: 80rem) {
   .words {
+    max-inline-size: 24rem;
+  }
+  .words p,
+  .actions {
     max-inline-size: 18.5rem;
   }
 }
