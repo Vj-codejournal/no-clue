@@ -21,6 +21,46 @@ async function seeAll(page: Page): Promise<void> {
 
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
+test.describe('before the script has loaded', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the first screen is already there', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+    await expect(page.getByRole('link', { name: /^Pre-order/ }).first()).toHaveAttribute('href', '#pouches');
+    // Its sizes come from a file, because the security policy blocks style="" in the page.
+    const auto = await page.locator('[data-scene="hero-auto"] img').first().boundingBox();
+    expect(auto?.width).toBeGreaterThan(200);
+    await page.goto('/checkout');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(0);
+  });
+});
+
+test('small movements cost nothing: no script runs for them, and out of sight they are off', async ({ page }) => {
+  await page.addInitScript(() => {
+    const heard = new Set<string>();
+    (window as unknown as { heard: Set<string> }).heard = heard;
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- the proxy passes the element along
+    EventTarget.prototype.addEventListener = new Proxy(EventTarget.prototype.addEventListener, {
+      apply(listen, target, args: Parameters<EventTarget['addEventListener']>) {
+        heard.add(args[0]);
+        Reflect.apply(listen, target, args);
+      },
+    });
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'The dare wall' })).toBeAttached();
+  const heard = await page.evaluate(() => [...(window as unknown as { heard: Set<string> }).heard]);
+  expect(heard).toContain('animationend');
+  expect(heard).not.toContain('animationiteration');
+
+  const moving = () =>
+    page.evaluate(() => document.getAnimations().filter((a) => a.effect instanceof KeyframeEffect && a.effect.target?.closest('[data-scene="hero-auto"]')).length);
+  expect(await moving()).toBeGreaterThan(5);
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expect.poll(moving).toBe(0);
+});
+
 test.describe('without motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
