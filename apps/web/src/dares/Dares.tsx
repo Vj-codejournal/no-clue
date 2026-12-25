@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useBuyer, useForgetBuyer } from '../api/queries.ts';
 import { jelly } from '../art/jelly.ts';
+import { onScreen } from '../art/onScreen.ts';
 import { Scene } from '../art/Scene.tsx';
 import { s, shortDate } from '../strings.ts';
 import { Button, LinkButton, Skeleton } from '../ui/index.ts';
@@ -51,7 +52,7 @@ function Locked() {
   }
   return (
     <div className={styles['card']} key="locked" data-state="locked">
-      <img className={styles['chest']} src={jelly.chestShut} alt="" width={601} height={528} loading="lazy" decoding="async" />
+      <img ref={onScreen} className={styles['chest']} src={jelly.chestShut} alt="" width={601} height={528} loading="lazy" decoding="async" />
       <div className={styles['words']}>
         <h3>{s.dares.lockedTitle}</h3>
         <p>{s.dares.lockedBody}</p>

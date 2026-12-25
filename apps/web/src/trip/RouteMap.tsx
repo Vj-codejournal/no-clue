@@ -1,6 +1,7 @@
 import type { Stop } from '@by/shared';
 import type { CSSProperties } from 'react';
 import { jelly } from '../art/jelly.ts';
+import { onScreen } from '../art/onScreen.ts';
 import styles from './RouteMap.module.css';
 
 /** The map art's own size. The route is drawn in these units. */
@@ -38,7 +39,7 @@ export function RouteMap({ stops, drawn, picked, whole, label }: RouteMapProps) 
   const goesLeft = next ? next.x < here.x : false;
 
   return (
-    <div className={styles['frame']} role="img" aria-label={label} data-whole={whole || undefined}>
+    <div ref={onScreen} className={styles['frame']} role="img" aria-label={label} data-whole={whole || undefined}>
       <div className={styles['world']} style={{ '--cx': view.x / 100, '--cy': view.y / 100 } as CSSProperties}>
         <img className={styles['land']} src={jelly.map} alt="" width={WIDTH} height={HEIGHT} loading="lazy" decoding="async" />
         <svg className={styles['route']} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">

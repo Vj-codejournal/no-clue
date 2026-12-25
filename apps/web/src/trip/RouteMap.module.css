@@ -194,6 +194,10 @@
     border: 3px solid var(--pink);
     animation: ring 1.6s ease-out infinite;
   }
+  .frame[data-onscreen='false'] .car img,
+  .frame[data-onscreen='false'] [data-next] i::before {
+    animation: none;
+  }
 }
 @keyframes hop {
   0%,

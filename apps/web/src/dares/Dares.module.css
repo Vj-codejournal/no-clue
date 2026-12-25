@@ -130,7 +130,7 @@
   .card {
     animation: turn-up 480ms var(--spring);
   }
-  [data-state='locked'] .chest {
+  [data-state='locked'] .chest:not([data-onscreen='false']) {
     animation: knock 3.2s ease-in-out infinite;
   }
   [data-state='write'] .chest {

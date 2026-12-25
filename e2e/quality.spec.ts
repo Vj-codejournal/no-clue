@@ -54,11 +54,24 @@ test('small movements cost nothing: no script runs for them, and out of sight th
   expect(heard).toContain('animationend');
   expect(heard).not.toContain('animationiteration');
 
-  const moving = () =>
-    page.evaluate(() => document.getAnimations().filter((a) => a.effect instanceof KeyframeEffect && a.effect.target?.closest('[data-scene="hero-auto"]')).length);
-  expect(await moving()).toBeGreaterThan(5);
-  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-  await expect.poll(moving).toBe(0);
+  /** Loops that are running, split into those the visitor can see and those far away. */
+  const loops = () =>
+    page.evaluate(() => {
+      const found: { near: number; far: string[] } = { near: 0, far: [] };
+      for (const animation of document.getAnimations()) {
+        const { effect } = animation;
+        if (!(effect instanceof KeyframeEffect) || !effect.target || effect.getTiming().iterations !== Infinity) continue;
+        const { top, bottom } = effect.target.getBoundingClientRect();
+        if (bottom > -300 && top < innerHeight + 300) found.near += 1;
+        else found.far.push(animation instanceof CSSAnimation ? animation.animationName : '');
+      }
+      return found;
+    });
+  for (const part of [0, 0.5, 1]) {
+    await page.evaluate((y) => scrollTo({ top: y * document.documentElement.scrollHeight, behavior: 'instant' }), part);
+    await expect.poll(async () => (await loops()).far).toEqual([]);
+    expect((await loops()).near).toBeGreaterThan(0);
+  }
 });
 
 test.describe('without motion', () => {
