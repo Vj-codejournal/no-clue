@@ -6,7 +6,8 @@
 }
 .words {
   position: relative;
-  z-index: 1;
+  /* Above the auto, whose empty corner would otherwise cover the buttons on a wide screen. */
+  z-index: 2;
   padding: 2.75rem var(--gutter) 0;
 }
 .words h1 {

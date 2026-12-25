@@ -124,6 +124,24 @@ test('a wrong address leads back home', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('crossing India');
 });
 
+test('nothing lies over a button or a link', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('region', { name: 'The dare wall' }).getByRole('article').first()).toBeAttached();
+  const covered = await page.evaluate(() => {
+    const controls = [...document.querySelectorAll<HTMLElement>('main a[href], main button:enabled')];
+    return controls.flatMap((control) => {
+      if (control.closest('[inert]')) return [];
+      control.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const { left, top, width, height } = control.getBoundingClientRect();
+      const [x, y] = [left + width / 2, top + height / 2];
+      const hit = document.elementFromPoint(x, y);
+      const outside = x < 0 || x > innerWidth;
+      return outside || control.contains(hit) ? [] : [control.textContent.trim() || control.ariaLabel];
+    });
+  });
+  expect(covered).toEqual([]);
+});
+
 test('a link to a section lands right on it', async ({ page }) => {
   for (const section of ['map', 'pouches', 'dares'] as const) {
     await page.goto('about:blank');
@@ -137,4 +155,7 @@ test('a link to a section lands right on it', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: "Where's the auto?" }).click();
   await landedOn(page, 'map');
+  await page.goto('/');
+  await page.getByRole('main').getByRole('link', { name: /^Pre-order/ }).first().click();
+  await landedOn(page, 'pouches');
 });
