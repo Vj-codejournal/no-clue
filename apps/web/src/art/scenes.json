@@ -544,13 +544,13 @@
    }
   ]
  },
- "dividers/jelly-drip-lime": {
+ "dividers/jelly-drip-sky": {
   "width": 1600,
   "height": 214,
   "layers": [
    {
     "id": "strip",
-    "src": "dividers/jelly-drip-lime/00-strip.webp",
+    "src": "dividers/jelly-drip-sky/00-strip.webp",
     "x": 0.0,
     "y": 0.0,
     "w": 100.0,
@@ -656,13 +656,13 @@
    }
   ]
  },
- "dividers/skyline-lime": {
+ "dividers/skyline-sky": {
   "width": 800,
   "height": 216,
   "layers": [
    {
     "id": "strip",
-    "src": "dividers/skyline-lime/00-strip.webp",
+    "src": "dividers/skyline-sky/00-strip.webp",
     "x": 0.0,
     "y": 27.78,
     "w": 100.0,

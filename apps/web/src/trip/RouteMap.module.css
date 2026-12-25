@@ -94,7 +94,7 @@
   border-radius: var(--radius-full);
   background: var(--night);
   color: var(--cream);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.25rem;
   white-space: nowrap;
@@ -231,7 +231,7 @@
 
 @container (min-width: 34rem) {
   .pin b {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
   .car img {
     inline-size: 5.5rem;

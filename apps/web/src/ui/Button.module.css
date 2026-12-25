@@ -36,7 +36,7 @@
 .lg {
   min-block-size: 3.5rem;
   padding: 0.7rem 1.75rem 0.55rem;
-  font-size: var(--text-lg);
+  font-size: 1.375rem;
   font-weight: 800;
   border-width: var(--ink-thick);
   box-shadow: var(--drop);
@@ -44,6 +44,7 @@
 
 .wide {
   inline-size: 100%;
+  padding-inline: 0.75rem;
 }
 
 .lime {

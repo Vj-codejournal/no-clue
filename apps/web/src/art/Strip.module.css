@@ -10,15 +10,15 @@
   background-repeat: repeat-x;
   background-size: var(--tile) 100%;
 }
+.strip[data-near] .tiles {
+  background-image: var(--picture);
+}
 .melt .tiles,
 .sway .tiles {
   transform-origin: top center;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .strip[data-onscreen='false'] .tiles {
-    animation-play-state: paused;
-  }
   .roll .tiles {
     animation: roll 14s linear infinite;
   }
@@ -44,6 +44,10 @@
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
     }
+  }
+  /* Out of sight a loop is taken off, not paused: a paused one still keeps its own layer in graphics memory. */
+  .strip:is(.roll, .roll-back, .sway)[data-onscreen='false'] .tiles {
+    animation: none;
   }
 }
 @keyframes roll {

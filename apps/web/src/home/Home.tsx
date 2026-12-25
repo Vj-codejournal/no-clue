@@ -1,3 +1,4 @@
+import { useDeferredValue } from 'react';
 import { useCampaign } from '../api/queries.ts';
 import { jelly } from '../art/jelly.ts';
 import { onScreen } from '../art/onScreen.ts';
@@ -14,7 +15,11 @@ import styles from './Home.module.css';
 import { Bumper, PurpleDrip, WallTop } from './Joins.tsx';
 
 export function Home() {
-  const { data: campaign, error, refetch, isFetching } = useCampaign();
+  const { data, error, refetch, isFetching } = useCampaign();
+  // Starts empty, like the page that was written at build time, even if the numbers are already in.
+  // Then the sections below the first screen are a lot to draw at once. Deferred, React does it in
+  // small steps, and the page keeps answering to scrolls and taps meanwhile.
+  const campaign = useDeferredValue(data ?? null, null);
   const problem = !campaign && error && (
     <div className={styles['problem']} role="alert">
       <p>{problemText(error)}</p>

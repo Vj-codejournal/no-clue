@@ -16,15 +16,16 @@ const POSTER = 31;
 const PLAIN = 11.5;
 const heightOf = (dare: WallDare) => (poster(dare.art) ? POSTER : PLAIN);
 
-const wide = matchMedia('(min-width: 60rem)');
-const middle = matchMedia('(min-width: 42rem)');
+const WIDE = '(min-width: 60rem)';
+const MIDDLE = '(min-width: 42rem)';
 const subscribe = (changed: () => void) => {
-  for (const query of [wide, middle]) query.addEventListener('change', changed);
+  const queries = [WIDE, MIDDLE].map((query) => matchMedia(query));
+  for (const query of queries) query.addEventListener('change', changed);
   return () => {
-    for (const query of [wide, middle]) query.removeEventListener('change', changed);
+    for (const query of queries) query.removeEventListener('change', changed);
   };
 };
-const useColumns = () => useSyncExternalStore(subscribe, () => (wide.matches ? 3 : middle.matches ? 2 : 1));
+const useColumns = () => useSyncExternalStore(subscribe, () => (matchMedia(WIDE).matches ? 3 : matchMedia(MIDDLE).matches ? 2 : 1));
 
 interface Column {
   height: number;

@@ -78,6 +78,7 @@ A few decisions worth knowing:
 - **Limits:** 10 boxes per order, 5 open orders per phone, 3 dares per order with one waiting at a time, and a cap on requests per address.
 - **Strict headers:** the content security policy allows only the site's own files.
 - **The counter** is every order that isn't cancelled, plus `STARTING_PREORDERS`.
+- **The first screen** is written into `index.html` when the site is built (`apps/web/prerender.ts`), so it shows before the script has loaded. Every other address gets the empty `shell.html`.
 
 ## Commands
 

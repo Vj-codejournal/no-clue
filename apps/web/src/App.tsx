@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, type ComponentType, type ReactNode } from 'react';
-import { BrowserRouter, MemoryRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useRef, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
+import { BrowserRouter, MemoryRouter, Outlet, Route, Routes, StaticRouter, useLocation } from 'react-router-dom';
 import { isPretend } from './api/index.ts';
 import { useCampaign } from './api/queries.ts';
 import styles from './App.module.css';
@@ -20,7 +20,12 @@ const DemoControls: ComponentType | null =
 
 // The demo page lives at an address it can't change, so it keeps its route in memory.
 const Router = ({ children }: { children: ReactNode }) =>
-  import.meta.env.MODE === 'demo' ? (
+  import.meta.env.SSR ? (
+    // While the home page is written at build time there is no address bar.
+    <StaticRouter basename={import.meta.env.BASE_URL} location={import.meta.env.BASE_URL}>
+      {children}
+    </StaticRouter>
+  ) : import.meta.env.MODE === 'demo' ? (
     <MemoryRouter>{children}</MemoryRouter>
   ) : (
     <BrowserRouter basename={import.meta.env.BASE_URL}>{children}</BrowserRouter>
@@ -42,7 +47,12 @@ export function App() {
   );
 }
 
+const never = () => () => {};
+/** False in the page written at build time and while React takes that page over. */
+const useStarted = () => useSyncExternalStore(never, () => true, () => false);
+
 function Layout() {
+  const started = useStarted();
   const main = useRef<HTMLElement>(null);
   useArrival(main);
   return (
@@ -59,7 +69,7 @@ function Layout() {
       </main>
       <Footer />
       <MilestoneParty />
-      {DemoControls && (
+      {DemoControls && started && (
         <Suspense>
           <DemoControls />
         </Suspense>

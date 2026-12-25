@@ -36,17 +36,21 @@ const subscribe = (listener: () => void) => {
   return () => void listeners.delete(listener);
 };
 // Another tab changed the cart.
-window.addEventListener('storage', (event) => {
-  if (event.key !== KEY) return;
-  cart = load();
-  for (const tell of listeners) tell();
-});
+if (!import.meta.env.SSR) {
+  window.addEventListener('storage', (event) => {
+    if (event.key !== KEY) return;
+    cart = load();
+    for (const tell of listeners) tell();
+  });
+}
 
 export function cartSize(of: Cart): number {
   return Object.values(of).reduce((sum, n) => sum + n, 0);
 }
 
-export const useCart = (): Cart => useSyncExternalStore(subscribe, () => cart);
+const EMPTY: Cart = {};
+/** The page that was written at build time has an empty cart. The visitor's own follows right after. */
+export const useCart = (): Cart => useSyncExternalStore(subscribe, () => cart, () => EMPTY);
 
 /** Sets how many boxes of one flavour. 0 takes it out; the order limit is kept. */
 export function setBoxes(productId: string, quantity: number): void {

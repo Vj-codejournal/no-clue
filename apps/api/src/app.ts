@@ -90,7 +90,7 @@ export async function buildApp({ config, db, webRoot = WEB }: AppOptions): Promi
   await app.register(publicRoutes, { prefix: '/api', config, db, campaign });
   await app.register(adminRoutes, { prefix: '/api/admin', config, db, campaign });
 
-  const hasWeb = webRoot !== null && existsSync(`${webRoot}/index.html`);
+  const hasWeb = webRoot !== null && existsSync(`${webRoot}/shell.html`);
   if (hasWeb) {
     await app.register(fastifyStatic, {
       root: webRoot,
@@ -105,7 +105,7 @@ export async function buildApp({ config, db, webRoot = WEB }: AppOptions): Promi
   app.setNotFoundHandler((req, reply) => {
     const wantsPage = req.method === 'GET' && (req.headers.accept ?? '').includes('text/html');
     if (hasWeb && wantsPage && !req.url.startsWith('/api/')) {
-      return reply.header('cache-control', 'no-cache').sendFile('index.html');
+      return reply.header('cache-control', 'no-cache').sendFile('shell.html');
     }
     throw new ApiError('not_found');
   });

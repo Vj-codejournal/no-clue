@@ -10,7 +10,7 @@ export function Hero({ price = 420 }: { price?: number | undefined }) {
   const [honks, setHonks] = useState(0);
   return (
     <section className={styles['hero']} aria-labelledby="hero-title">
-      <Strip name="dividers/skyline-lime" motion="roll" className={styles['skyline']} />
+      <Strip name="dividers/skyline-sky" eager motion="roll" className={styles['skyline']} />
       <div className={styles['words']}>
         <h1 id="hero-title">{s.hero.title}</h1>
         <p>{s.hero.body}</p>
@@ -40,7 +40,7 @@ export function Hero({ price = 420 }: { price?: number | undefined }) {
           <span className={styles['bubble']}>पों पों!</span>
         </span>
       </div>
-      <Strip name="dividers/tile-road" motion="roll-back" className={styles['road']} />
+      <Strip name="dividers/tile-road" eager motion="roll-back" className={styles['road']} />
     </section>
   );
 }

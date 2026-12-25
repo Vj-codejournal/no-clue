@@ -36,7 +36,7 @@ export function Crossing() {
   return (
     <div className={styles['crossing']} ref={onScreen}>
       <div ref={picture} aria-hidden="true">
-        <Strip name="dividers/jelly-drip-lime" motion="melt" className={styles['drip']} />
+        <Strip name="dividers/jelly-drip-sky" motion="melt" className={styles['drip']} />
         <Strip name="dividers/skyline-purple" className={styles['skyline']} />
         <Scene name="gate" className={styles['gate']} without={['hub']} />
         <div ref={auto} className={styles['drive']} onAnimationStart={ofTheDrive(true)} onAnimationEnd={ofTheDrive(false)}>

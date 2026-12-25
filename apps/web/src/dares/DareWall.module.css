@@ -70,9 +70,9 @@
   margin-block-end: var(--space-3);
 }
 .text {
-  font-size: 1.5rem;
+  font-size: 1.6875rem;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.08;
 }
 /* The seal sits in this corner. */
 .note[data-became] .text {

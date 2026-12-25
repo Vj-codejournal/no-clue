@@ -9,7 +9,8 @@ let folder: string;
 beforeAll(async () => {
   folder = await mkdtemp(join(tmpdir(), 'noklu-web-'));
   await mkdir(join(folder, 'assets'));
-  await writeFile(join(folder, 'index.html'), '<!doctype html><title>NoKlu</title>');
+  await writeFile(join(folder, 'index.html'), '<!doctype html><title>NoKlu</title><h1>Home</h1>');
+  await writeFile(join(folder, 'shell.html'), '<!doctype html><title>NoKlu</title>');
   await writeFile(join(folder, 'assets', 'goat-abc123.webp'), 'picture');
   t = await startApp({}, folder);
 });
@@ -25,6 +26,11 @@ test('every page address opens the website', async () => {
     const res = await page(url);
     expect([url, res.statusCode, res.headers['cache-control']]).toEqual([url, 200, 'no-cache']);
   }
+});
+
+test('only the home address gets the home page that was written at build time', async () => {
+  expect((await page('/')).body).toContain('Home');
+  for (const url of ['/checkout', '/no-such-page']) expect((await page(url)).body).not.toContain('Home');
 });
 
 test('a missing file or API address is not answered with the website', async () => {
