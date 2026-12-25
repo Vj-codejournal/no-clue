@@ -20,7 +20,9 @@ export const test = base.extend<{ complaints: string[]; allow: RegExp[] }>({
       const complaints: string[] = [];
       page.on('pageerror', (error) => complaints.push(error.message));
       page.on('console', (message) => {
-        if (message.type() === 'error') complaints.push(message.text());
+        // Safari's words for a request that was still running when the visitor left the page.
+        const cutOff = /\/api\/\w+ due to access control checks/.test(message.text());
+        if (message.type() === 'error' && !cutOff) complaints.push(message.text());
       });
       await use(complaints);
       expect(complaints.filter((text) => !allow.some((pattern) => pattern.test(text)))).toEqual([]);
@@ -75,7 +77,8 @@ export async function crewRoom(page: Page): Promise<void> {
 /** Shows the page as it will look with other numbers, by changing the server's answer on its way in. */
 export async function pretend(page: Page, change: () => Partial<Campaign>): Promise<void> {
   await page.route('**/api/campaign', async (route) => {
-    const response = await route.fetch();
+    // Playwright can't unpack zstd, which Firefox asks for first.
+    const response = await route.fetch({ headers: { ...route.request().headers(), 'accept-encoding': 'gzip' } });
     await route.fulfill({ response, json: { ...((await response.json()) as Campaign), ...change() } });
   });
 }

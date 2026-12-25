@@ -37,7 +37,7 @@
 .dare {
   margin-block-start: var(--space-1);
   font-size: var(--text-xs);
-  line-height: 1.3;
+  line-height: 1.2;
 }
 .state {
   font-size: var(--text-xs);

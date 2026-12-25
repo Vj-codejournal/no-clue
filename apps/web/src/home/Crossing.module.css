@@ -44,7 +44,7 @@
   z-index: 1;
   inset-block-end: calc(var(--gate) * 0.5 + 3.5rem);
   left: calc(50% - var(--gate) * 0.08);
-  inline-size: calc(var(--gate) * 0.58);
+  inline-size: calc(var(--gate) * 0.66);
   display: grid;
   justify-items: start;
   gap: var(--space-3);

@@ -21,6 +21,59 @@ async function seeAll(page: Page): Promise<void> {
 
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
+test.describe('before the script has loaded', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the first screen is already there', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+    await expect(page.getByRole('link', { name: /^Pre-order/ }).first()).toHaveAttribute('href', '#pouches');
+    // Its sizes come from a file, because the security policy blocks style="" in the page.
+    const auto = await page.locator('[data-scene="hero-auto"] img').first().boundingBox();
+    expect(auto?.width).toBeGreaterThan(200);
+    await page.goto('/checkout');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(0);
+  });
+});
+
+test('small movements cost nothing: no script runs for them, and out of sight they are off', async ({ page }) => {
+  await page.addInitScript(() => {
+    const heard = new Set<string>();
+    (window as unknown as { heard: Set<string> }).heard = heard;
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- the proxy passes the element along
+    EventTarget.prototype.addEventListener = new Proxy(EventTarget.prototype.addEventListener, {
+      apply(listen, target, args: Parameters<EventTarget['addEventListener']>) {
+        heard.add(args[0]);
+        Reflect.apply(listen, target, args);
+      },
+    });
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'The dare wall' })).toBeAttached();
+  const heard = await page.evaluate(() => [...(window as unknown as { heard: Set<string> }).heard]);
+  expect(heard).toContain('animationend');
+  expect(heard).not.toContain('animationiteration');
+
+  /** Loops that are running, split into those the visitor can see and those far away. */
+  const loops = () =>
+    page.evaluate(() => {
+      const found: { near: number; far: string[] } = { near: 0, far: [] };
+      for (const animation of document.getAnimations()) {
+        const { effect } = animation;
+        if (!(effect instanceof KeyframeEffect) || !effect.target || effect.getTiming().iterations !== Infinity) continue;
+        const { top, bottom } = effect.target.getBoundingClientRect();
+        if (bottom > -300 && top < innerHeight + 300) found.near += 1;
+        else found.far.push(animation instanceof CSSAnimation ? animation.animationName : '');
+      }
+      return found;
+    });
+  for (const part of [0, 0.5, 1]) {
+    await page.evaluate((y) => scrollTo({ top: y * document.documentElement.scrollHeight, behavior: 'instant' }), part);
+    await expect.poll(async () => (await loops()).far).toEqual([]);
+    expect((await loops()).near).toBeGreaterThan(0);
+  }
+});
+
 test.describe('without motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 

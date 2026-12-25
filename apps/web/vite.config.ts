@@ -44,6 +44,8 @@ function describeDemo(): Plugin {
 function pagesPreview(): Plugin {
   return {
     name: 'pages-preview',
+    // Not while prerender.ts builds the home page for itself.
+    apply: (_config, { isSsrBuild }) => !isSsrBuild,
     transformIndexHtml: (html) =>
       html.replace(/<title>.*?<\/title>/, `<title>NoKlu Bharat Yatra (preview)</title>\n    <meta name="robots" content="noindex">`),
     async writeBundle({ dir }) {

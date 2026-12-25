@@ -1,29 +1,19 @@
 import './zod.ts';
 import './styles/base.css';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ApiError } from '@by/shared';
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { App } from './App.tsx';
-import { ToastProvider } from './toast.tsx';
-
-const client = new QueryClient({
-  defaultOptions: {
-    queries: {
-      // Only a dropped connection or a server fault is worth asking again.
-      retry: (failures, error) => failures < 2 && error instanceof ApiError && ['network', 'server'].includes(error.code),
-    },
-  },
-});
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { Root } from './Root.tsx';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('The page has no #root');
-createRoot(root).render(
-  <StrictMode>
-    <QueryClientProvider client={client}>
-      <ToastProvider>
-        <App />
-      </ToastProvider>
-    </QueryClientProvider>
-  </StrictMode>,
-);
+
+// React listens to every event there is. One of them, animationiteration, comes
+// each time a loop starts over. With this many small loops that woke the page
+// some 50 times a second for nothing, so React doesn't get to listen to it.
+const listen = root.addEventListener.bind(root);
+root.addEventListener = (type: string, ...rest: [EventListenerOrEventListenerObject, (AddEventListenerOptions | boolean)?]) => {
+  if (type !== 'animationiteration') listen(type, ...rest);
+};
+
+// The home page arrives already written (see prerender.ts), every other page is empty.
+if (root.firstElementChild) hydrateRoot(root, <Root />);
+else createRoot(root).render(<Root />);

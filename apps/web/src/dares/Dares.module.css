@@ -11,14 +11,14 @@
 .head h2 {
   font-size: var(--text-3xl);
   letter-spacing: -0.02em;
-  line-height: 0.92;
+  line-height: 0.88;
 }
 .head p {
   margin-block-start: var(--space-3);
   /* Cream on this red only passes contrast as large bold text, 18.66px and up. */
-  font-size: 1.1875rem;
+  font-size: 1.3125rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.2;
 }
 .hand {
   position: absolute;
@@ -83,7 +83,7 @@
   background: var(--lime);
   font-size: var(--text-lg);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 [data-state='pending'] .quote {
   background: var(--marigold);
@@ -119,7 +119,7 @@
   background: none;
   color: inherit;
   /* Large bold text, like the line under the heading, to pass contrast on red. */
-  font-size: 1.1875rem;
+  font-size: 1.3125rem;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -130,7 +130,7 @@
   .card {
     animation: turn-up 480ms var(--spring);
   }
-  [data-state='locked'] .chest {
+  [data-state='locked'] .chest:not([data-onscreen='false']) {
     animation: knock 3.2s ease-in-out infinite;
   }
   [data-state='write'] .chest {

@@ -226,6 +226,10 @@
   .scene[data-onscreen='false'] .layer {
     animation-play-state: paused;
   }
+  /* A paused layer still takes up graphics memory, so loops come off completely. Entrances must not start again. */
+  .scene[data-onscreen='false'] .layer[data-loop] {
+    animation: none;
+  }
   .scene[data-still] .layer {
     animation: none;
   }

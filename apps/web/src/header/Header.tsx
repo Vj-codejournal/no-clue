@@ -59,7 +59,7 @@ export function Header() {
           )}
         </div>
       </div>
-      <Strip name="dividers/fringe" className={styles['fringe']} />
+      <Strip name="dividers/fringe" eager className={styles['fringe']} />
       <div id={panel} className={styles['panel']} hidden={!open}>
         {open && campaign && <MilestoneList campaign={campaign} />}
       </div>

@@ -34,7 +34,7 @@
   background: none;
   font-size: var(--text-lg);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   resize: none;
 }
 .bubble textarea::placeholder {

@@ -21,6 +21,10 @@ interface Layer {
   clip?: number[];
 }
 
+/** Movements that play once, when the scene is first seen. All others go round for ever. */
+const ONCE = new Set(['unroll', 'thump', 'drop-in', 'pop', 'squash', 'rise', 'shutter', 'gate']);
+const loops = (scene: SceneName, motion: string | undefined) => motion !== undefined && !ONCE.has(motion) && scene !== 'pot-burst';
+
 const files = import.meta.glob<string>('./scenes/**/*.webp', { eager: true, query: '?url', import: 'default' });
 export const sceneFile = (src: string): string => files[`./scenes/${src}`] ?? '';
 
@@ -66,6 +70,7 @@ export const Scene = memo(function Scene({ name, label, className, eager = false
             fetchPriority={eager ? 'high' : 'auto'}
             decoding="async"
             data-layer={layer.id}
+            data-loop={loops(name, layer.motion) || undefined}
             style={{ ...place(layer.x, layer.y, layer.w, layer.h), '--pivot': `${layer.px}% ${layer.py}%`, '--i': i } as CSSProperties}
           />
         );
