@@ -77,6 +77,22 @@ test('the gate opens for the auto, again on every press', async ({ page }) => {
   await expect(page.getByText('Phatak band hai!')).toBeVisible({ timeout: 10_000 });
 });
 
+test('the horn honks, and its words fit on the screen', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Honk the horn$/ }).click();
+  const bubble = page.locator('[data-on] > span', { hasText: 'पों पों!' });
+  const fits = await bubble.evaluate((el) => {
+    // It pops up and shrinks away again, so it is measured halfway, at its full size.
+    for (const pop of el.getAnimations()) {
+      pop.pause();
+      pop.currentTime = 750;
+    }
+    const { left, right, width } = el.getBoundingClientRect();
+    return width > 40 && left >= 0 && right <= document.documentElement.clientWidth;
+  });
+  expect(fits).toBe(true);
+});
+
 test('the dare wall has a free spot that leads to the dare box', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Write a dare' }).click();
