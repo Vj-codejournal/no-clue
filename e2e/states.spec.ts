@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { card, counter, expect, pretend, test } from './site.ts';
+import { card, counter, expect, landedOn, pretend, test } from './site.ts';
 
 test.describe('the progress bar', () => {
   const bar = (page: Page) => page.getByRole('banner').getByRole('button', { name: /See every milestone/ });
@@ -124,9 +124,17 @@ test('a wrong address leads back home', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('crossing India');
 });
 
-test('a link to a section lands on it, also on a first visit', async ({ page }) => {
-  await page.goto('/#pouches');
-  await expect(page.getByRole('heading', { name: 'Pick your pouch' })).toBeInViewport();
-  await page.goto('/#dares');
-  await expect(page.getByRole('heading', { name: 'Dare the crew' })).toBeInViewport();
+test('a link to a section lands right on it', async ({ page }) => {
+  for (const section of ['map', 'pouches', 'dares'] as const) {
+    await page.goto('about:blank');
+    await page.goto(`/#${section}`);
+    await landedOn(page, section);
+  }
+  await page.reload();
+  await landedOn(page, 'dares');
+  await page.getByRole('region', { name: 'The dare wall' }).getByRole('link', { name: 'Write a dare' }).click();
+  await landedOn(page, 'dares');
+  await page.goto('/');
+  await page.getByRole('link', { name: "Where's the auto?" }).click();
+  await landedOn(page, 'map');
 });

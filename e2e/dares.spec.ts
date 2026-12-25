@@ -1,4 +1,4 @@
-import { crewRoom, expect, phoneNumber, preorder, test } from './site.ts';
+import { crewRoom, expect, landedOn, phoneNumber, preorder, test } from './site.ts';
 
 test.describe('wrong papers', () => {
   test.use({ allow: [/status of 404/] });
@@ -22,6 +22,7 @@ test('a buyer sends a dare, the crew picks it and it goes up on the wall', async
   const dare = `Dance on platform ${phone.slice(-4)} with a coolie`;
   await preorder(page, phone);
   await page.getByRole('link', { name: 'Now dare the crew' }).click();
+  await landedOn(page, 'dares');
   const box = page.locator('#dares');
   await expect(box.getByRole('heading', { name: 'Your move, Asha' })).toBeVisible();
   // The open lid reaches above its card, but not into the words.
