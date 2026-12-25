@@ -37,7 +37,7 @@ export const SEED_STOPS: readonly SeedStop[] = [
   { id: 'pune', name: 'Pune', x: 22.11, y: 59.15, date: '2027-01-08', happening: 'The great ghat race: one auto against every scooter in town.' },
   { id: 'goa', name: 'Goa', x: 22.4, y: 67.56, date: '2027-01-11', happening: 'Beach day. The auto wears sunglasses, the crew forgets sunscreen.' },
   { id: 'bangalore', name: 'Bangalore', x: 33.77, y: 74.1, date: '2027-01-15', happening: 'A whole traffic jam gets jelly. We have the time.' },
-  { id: 'pondicherry', name: 'Pondicherry', x: 40.72, y: 76.87, date: '2027-01-18', happening: 'Yellow walls, blue sea and a very orange auto.' },
+  { id: 'pondicherry', name: 'Pondicherry', x: 40.72, y: 76.87, date: '2027-01-18', happening: 'Yellow walls, blue sea and a very pink auto.' },
   { id: 'kochi', name: 'Kochi', x: 29.65, y: 82.28, date: '2027-01-21', happening: 'The auto rides a ferry. Nobody has told it how to swim.' },
   { id: 'thiruvananthapuram', name: 'Thiruvananthapuram', x: 31.74, y: 86.08, date: '2027-01-24', happening: 'One long name, one long banana-leaf lunch.' },
   { id: 'kanyakumari', name: 'Kanyakumari', x: 33.65, y: 87.24, date: '2027-01-26', happening: 'End of the road. Three seas, one tired auto and a big finish.' },

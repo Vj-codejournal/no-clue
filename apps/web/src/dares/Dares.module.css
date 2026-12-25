@@ -66,6 +66,10 @@
   margin-block: -4.5rem -0.5rem;
   inline-size: 11.5rem;
 }
+/* The open lid stands out above the card, so it needs room below the words. */
+.card[data-state='write'] {
+  margin-block-start: 3rem;
+}
 .guard {
   inline-size: 15.5rem;
 }
@@ -176,6 +180,9 @@
     align-items: center;
     gap: var(--space-7);
     min-block-size: 38rem;
+  }
+  .card[data-state='write'] {
+    margin-block-start: 0;
   }
   .head {
     align-self: start;

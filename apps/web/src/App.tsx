@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
 import { BrowserRouter, MemoryRouter, Outlet, Route, Routes, StaticRouter, useLocation } from 'react-router-dom';
 import { isPretend } from './api/index.ts';
-import { useCampaign } from './api/queries.ts';
 import styles from './App.module.css';
 import { Header } from './header/Header.tsx';
 import { MilestoneParty } from './header/MilestoneParty.tsx';
@@ -78,23 +77,17 @@ function Layout() {
   );
 }
 
-/** Going to a page starts at its top, or at the section its address names. */
+/** Going to a page starts at its top. Home finds the section that an address names, see useSection. */
 function useArrival(main: React.RefObject<HTMLElement | null>): void {
   const { hash, key } = useLocation();
-  // Until the numbers are in, the sections above the target don't have their real height.
-  const { isPending } = useCampaign();
   const arrived = useRef<string | null>(null);
   useEffect(() => {
-    // The numbers coming in is not a new arrival.
-    if ((hash && isPending) || arrived.current === key) return;
+    if (arrived.current === key) return;
     const opening = arrived.current === null;
     arrived.current = key;
-    if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
-    } else if (!opening) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      // Screen readers start reading from the new page, not from the old link.
-      main.current?.focus({ preventScroll: true });
-    }
-  }, [hash, key, main, isPending]);
+    if (hash || opening) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    // Screen readers start reading from the new page, not from the old link.
+    main.current?.focus({ preventScroll: true });
+  }, [hash, key, main]);
 }

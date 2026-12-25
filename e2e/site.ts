@@ -82,3 +82,15 @@ export async function pretend(page: Page, change: () => Partial<Campaign>): Prom
     await route.fulfill({ response, json: { ...((await response.json()) as Campaign), ...change() } });
   });
 }
+
+/** The section starts right below the header, with the whole page drawn. Drawing it late moves what's below. */
+export async function landedOn(page: Page, section: 'map' | 'pouches' | 'dares'): Promise<void> {
+  await expect(page.getByRole('region', { name: 'The dare wall' }).getByRole('article').first()).toBeAttached();
+  const gap = () =>
+    page.evaluate((id) => {
+      const [top, header] = [document.getElementById(id), document.querySelector('header')].map((e) => e?.getBoundingClientRect());
+      return top && header ? top.top - header.bottom : NaN;
+    }, section);
+  await expect.poll(gap, { message: `the gap between the header and #${section}` }).toBeGreaterThanOrEqual(0);
+  await expect.poll(gap, { message: `the gap between the header and #${section}` }).toBeLessThan(30);
+}

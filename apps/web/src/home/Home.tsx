@@ -1,4 +1,5 @@
-import { useDeferredValue } from 'react';
+import { useDeferredValue, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useCampaign } from '../api/queries.ts';
 import { jelly } from '../art/jelly.ts';
 import { onScreen } from '../art/onScreen.ts';
@@ -20,6 +21,7 @@ export function Home() {
   // Then the sections below the first screen are a lot to draw at once. Deferred, React does it in
   // small steps, and the page keeps answering to scrolls and taps meanwhile.
   const campaign = useDeferredValue(data ?? null, null);
+  useSection(Boolean(campaign ?? error));
   const problem = !campaign && error && (
     <div className={styles['problem']} role="alert">
       <p>{problemText(error)}</p>
@@ -64,4 +66,18 @@ export function Home() {
       </section>
     </>
   );
+}
+
+/** Goes to the section that the address names, once the sections above it are drawn and have their real height. */
+function useSection(drawn: boolean): void {
+  const { hash, key } = useLocation();
+  const arrived = useRef<string | null>(null);
+  useEffect(() => {
+    if (!drawn || arrived.current === key) return;
+    // Coming from elsewhere starts at the section. A link on this page glides there.
+    const behavior = arrived.current === null ? 'instant' : 'auto';
+    arrived.current = key;
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior });
+    document.documentElement.dataset['glide'] = '';
+  }, [drawn, hash, key]);
 }

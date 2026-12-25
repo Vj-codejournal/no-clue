@@ -6,7 +6,8 @@
 }
 .words {
   position: relative;
-  z-index: 1;
+  /* Above the auto, whose empty corner would otherwise cover the buttons on a wide screen. */
+  z-index: 2;
   padding: 2.75rem var(--gutter) 0;
 }
 .words h1 {
@@ -70,11 +71,12 @@
 }
 .bubble {
   position: absolute;
-  inset-inline-end: 10%;
+  /* The auto's nose is at the screen's edge on a phone, so the words go to the right of it. */
+  left: 55%;
   inset-block-end: 40%;
   padding: 0.35rem 0.8rem 0.2rem;
   border: var(--ink) solid var(--night);
-  border-radius: 1rem 1rem 0.25rem;
+  border-radius: 1rem 1rem 1rem 0.25rem;
   background: var(--paper);
   color: var(--red);
   font-family: var(--font-display);
@@ -82,7 +84,7 @@
   line-height: 1.3;
   white-space: nowrap;
   transform: scale(0);
-  transform-origin: bottom right;
+  transform-origin: bottom left;
 }
 .road {
   position: relative;
@@ -149,6 +151,12 @@
     margin-inline: auto;
     margin-block: 1rem -3.25rem;
     padding-inline-start: 9%;
+  }
+  .bubble {
+    left: auto;
+    right: 10%;
+    border-radius: 1rem 1rem 0.25rem;
+    transform-origin: bottom right;
   }
   /* The headline takes the left, so what flies there moves to the free corners. */
   .auto [data-layer='fly-pouch'] {
