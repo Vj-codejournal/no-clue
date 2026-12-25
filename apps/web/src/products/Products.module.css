@@ -1,0 +1,10 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-6) var(--space-5);
+  justify-items: center;
+}
+.cards li {
+  inline-size: 100%;
+  max-inline-size: 25rem;
+}

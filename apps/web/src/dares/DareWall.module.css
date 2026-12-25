@@ -1,0 +1,72 @@
+/* Notes are of very different heights, so they stack in columns like on a real wall. */
+.wall {
+  columns: 18rem 3;
+  column-gap: var(--space-5);
+}
+.wall li {
+  max-inline-size: 24rem;
+  margin-inline: auto;
+  padding-block: 0.375rem var(--space-6);
+  break-inside: avoid;
+}
+.wall li:nth-child(3n + 1) {
+  rotate: -1.6deg;
+}
+.wall li:nth-child(3n + 2) {
+  rotate: 1.2deg;
+}
+.wall li:nth-child(3n) {
+  rotate: -0.6deg;
+}
+.note {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-radius: 0.375rem;
+  background: var(--paper);
+  color: var(--night);
+}
+.note[data-became='milestone'] {
+  background: var(--lime);
+}
+.note[data-became='event'] {
+  background: var(--pink);
+}
+.poster {
+  margin-block-end: var(--space-3);
+}
+.text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.by {
+  margin-block-start: var(--space-2);
+  font-weight: 600;
+}
+.mark {
+  margin-block-start: var(--space-1);
+  padding-inline-end: 5.5rem;
+  font-weight: 800;
+}
+.seal {
+  position: absolute;
+  inset-block-end: -0.75rem;
+  inset-inline-end: -0.25rem;
+  inline-size: 5.75rem;
+}
+.empty {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wall li {
+    opacity: 0;
+    transform: translateY(-2.5rem) rotate(6deg);
+    transform-origin: 50% 0;
+  }
+  .wall li[data-seen] {
+    opacity: 1;
+    transform: none;
+    transition: transform 700ms var(--spring) calc(var(--i) * 90ms), opacity 200ms calc(var(--i) * 90ms);
+  }
+}

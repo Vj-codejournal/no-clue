@@ -1,0 +1,134 @@
+@import '@fontsource-variable/baloo-2/wght.css';
+@import './tokens.css';
+
+/*
+ * What shows until Baloo 2 has loaded: a system font squeezed to the same
+ * widths and line height, so no line breaks differently when the real one arrives.
+ */
+@font-face {
+  font-family: 'Baloo 2 stand-in';
+  src: local('Arial'), local('Roboto'), local('Liberation Sans');
+  font-weight: 100 650;
+  size-adjust: 98.9%;
+  ascent-override: 90.1%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Baloo 2 stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'), local('Liberation Sans Bold');
+  font-weight: 651 900;
+  size-adjust: 90.3%;
+  ascent-override: 98.7%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-block-start: calc(var(--header) + var(--space-4));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100svh;
+  background: var(--night);
+  color: var(--night);
+  font: 500 var(--text-md) / 1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.02;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--night);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--marigold);
+}
+
+[id] {
+  scroll-margin-block-start: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Moving to another page: the old one drops back, the new one slides up. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: page-out 180ms var(--out) both;
+  }
+  ::view-transition-new(root) {
+    animation: page-in 320ms var(--out) both;
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}

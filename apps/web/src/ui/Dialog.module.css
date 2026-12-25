@@ -1,0 +1,53 @@
+.dialog {
+  inline-size: min(30rem, 100vw - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: var(--ink-thick) solid var(--night);
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  color: var(--night);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgb(29 18 51 / 0.72);
+}
+.body {
+  position: relative;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+}
+.close {
+  position: absolute;
+  inset-block-start: 0.625rem;
+  inset-inline-end: 0.625rem;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  border: var(--ink) solid var(--night);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--night);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: arrive 420ms var(--spring);
+  }
+  .dialog[open]::backdrop {
+    animation: dim var(--medium) linear;
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(3rem) scale(0.9);
+    opacity: 0;
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}

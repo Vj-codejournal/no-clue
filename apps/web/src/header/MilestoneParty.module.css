@@ -1,0 +1,58 @@
+.party {
+  background: var(--purple);
+  color: var(--cream);
+  text-align: center;
+}
+.inside {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+/* The arm in the picture reaches its right edge, so the picture touches the card's edge. */
+.pot {
+  inline-size: calc(100% + 2 * var(--space-4));
+  margin: calc(var(--space-5) * -1) calc(var(--space-4) * -1) calc(var(--space-5) * -1);
+}
+.inside h2 {
+  font-size: var(--text-2xl);
+  color: var(--lime);
+}
+.reward {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  inset-block-start: -1rem;
+  left: var(--left);
+  inline-size: 0.6rem;
+  block-size: 0.95rem;
+  border-radius: 2px;
+  background: var(--colour);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .confetti i {
+    animation: rain 2.6s cubic-bezier(0.3, 0.2, 0.6, 1) var(--delay) 2 backwards;
+  }
+}
+@keyframes rain {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40rem) rotate(var(--turn));
+  }
+}

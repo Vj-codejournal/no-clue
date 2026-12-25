@@ -1,0 +1,32 @@
+.toasts {
+  position: fixed;
+  z-index: 30;
+  inset-inline: 0;
+  inset-block-end: calc(var(--space-4) + env(safe-area-inset-bottom));
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  padding-inline: var(--space-4);
+  pointer-events: none;
+}
+.toast {
+  max-inline-size: 26rem;
+  padding: 0.7rem 1.25rem 0.6rem;
+  border: var(--ink) solid var(--night);
+  border-radius: var(--radius-full);
+  background: var(--lime);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: var(--drop-sm);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: pop 420ms var(--spring);
+  }
+}
+@keyframes pop {
+  from {
+    transform: translateY(2rem) scale(0.8);
+    opacity: 0;
+  }
+}

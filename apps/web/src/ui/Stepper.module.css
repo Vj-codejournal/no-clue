@@ -1,0 +1,50 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: var(--ink) solid var(--night);
+  border-radius: var(--radius-full);
+  background: var(--paper);
+  overflow: clip;
+}
+.stepper button {
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  border: 0;
+  background: var(--lime);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.stepper button:disabled {
+  background: #e4dcc9;
+  cursor: not-allowed;
+}
+.stepper button:active:not(:disabled) {
+  background: var(--marigold);
+}
+.stepper button:focus-visible {
+  outline-offset: -5px;
+  box-shadow: none;
+}
+.stepper output {
+  min-inline-size: 2.75rem;
+  text-align: center;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: 1;
+}
+.value {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .value {
+    animation: bump var(--medium) var(--out);
+  }
+}
+@keyframes bump {
+  from {
+    transform: scale(1.5);
+  }
+}

@@ -1,0 +1,40 @@
+.drip {
+  position: relative;
+  z-index: 1;
+  block-size: 0;
+}
+.bumper {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  background: linear-gradient(to bottom, var(--pink) 50%, var(--red) 50%);
+  overflow: clip visible;
+}
+.bumper > * {
+  grid-area: 1 / 1;
+}
+.back {
+  rotate: 1.6deg;
+  scale: 1.04;
+}
+.front {
+  rotate: -1.6deg;
+  scale: 1.04;
+}
+.wall {
+  position: relative;
+  background: var(--night);
+}
+.goat {
+  position: absolute;
+  inset-block-end: calc(100% - 1.4rem);
+  inset-inline-end: 8%;
+  inline-size: 7rem;
+}
+@media (min-width: 60rem) {
+  .goat {
+    inline-size: 10rem;
+    inset-block-end: calc(100% - 2rem);
+    inset-inline-end: 14%;
+  }
+}

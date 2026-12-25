@@ -1,0 +1,174 @@
+.page {
+  min-block-size: 70svh;
+  padding-block: var(--space-7);
+  background: var(--lime);
+  overflow: clip;
+}
+.page[data-fresh] {
+  padding-block-start: 0;
+  background: var(--pink);
+}
+.inner {
+  max-inline-size: 62rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.lights {
+  margin-block-start: 1.25rem;
+}
+.baraat {
+  inline-size: min(150%, 62rem);
+  margin-inline: calc(50% - min(75%, 31rem));
+  margin-block: -1rem 0;
+}
+.page h1 {
+  font-size: var(--text-2xl);
+}
+.lead {
+  margin-block: var(--space-2) var(--space-5);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.columns {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+.card {
+  padding: var(--space-5) var(--space-4);
+  border: var(--ink-thick) solid var(--night);
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  box-shadow: 0 0.5rem 0 var(--night);
+  font-weight: 600;
+}
+.label {
+  font-weight: 800;
+}
+.number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-block-end: var(--space-3);
+}
+.number strong {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  user-select: all;
+}
+.items {
+  margin-block-start: var(--space-4);
+  border-block-start: var(--ink) dashed var(--night);
+}
+.items li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block-start: var(--space-3);
+}
+.total strong {
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+.steps {
+  display: grid;
+  gap: 0;
+}
+.steps li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  min-block-size: 3.25rem;
+  padding-inline-start: 2.75rem;
+  font-weight: 600;
+}
+.steps li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1.625rem;
+  block-size: 1.625rem;
+  border: var(--ink) solid var(--night);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0.6875rem;
+  inline-size: 0.25rem;
+  background: var(--night);
+}
+.steps [data-done]::before {
+  background: var(--orange);
+}
+.steps [aria-current] strong {
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+.actions {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+}
+.leave {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+}
+.leave > button {
+  min-block-size: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.ask {
+  display: grid;
+  gap: var(--space-3);
+  font-weight: 600;
+}
+.ask h2 {
+  padding-inline-end: 3rem;
+  font-size: var(--text-xl);
+}
+.find {
+  display: grid;
+  justify-items: center;
+}
+.find .card {
+  position: relative;
+  inline-size: min(100%, 28rem);
+}
+.find h1 {
+  font-size: var(--text-xl);
+}
+.find p {
+  margin-block: var(--space-2) var(--space-3);
+}
+.guard {
+  inline-size: 17rem;
+  margin-block-end: -0.5rem;
+}
+@media (min-width: 60rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+  .card {
+    padding: var(--space-5);
+  }
+}

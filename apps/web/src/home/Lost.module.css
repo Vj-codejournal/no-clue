@@ -1,0 +1,21 @@
+.lost {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-4);
+  min-block-size: 70svh;
+  padding: var(--space-8) var(--gutter);
+  background: var(--marigold);
+  text-align: center;
+}
+.lost h1 {
+  font-size: var(--text-3xl);
+}
+.lost p {
+  max-inline-size: 26rem;
+  font-weight: 600;
+}
+.auto {
+  inline-size: 15rem;
+  scale: -1 1;
+}

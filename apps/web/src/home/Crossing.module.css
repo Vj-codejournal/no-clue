@@ -1,0 +1,53 @@
+.crossing {
+  position: relative;
+  block-size: clamp(25rem, 21rem + 18vw, 36rem);
+  background: var(--purple);
+  overflow: clip;
+}
+.drip {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-start: -1px;
+}
+.skyline {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 3.25rem;
+}
+.road {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+}
+.gate {
+  position: absolute;
+  inset-block-end: 3.5rem;
+  left: 50%;
+  inline-size: clamp(20rem, 12rem + 20vw, 30rem);
+  translate: -50% 0;
+}
+/* As wide as the page, so moving it by percent moves the auto by screen widths. */
+.drive {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 2.5rem;
+}
+.auto {
+  inline-size: clamp(8.5rem, 20vw, 15rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drive {
+    transform: translateX(-45%);
+  }
+  .crossing[data-seen] .drive {
+    transform: translateX(115%);
+    transition: transform 4.2s cubic-bezier(0.45, 0.05, 0.6, 1) 900ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drive {
+    transform: translateX(8%);
+  }
+}

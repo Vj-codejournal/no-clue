@@ -1,0 +1,78 @@
+.footer {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-block-start: 5rem;
+  background: var(--purple);
+  color: var(--cream);
+  overflow: clip;
+}
+.lights {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+}
+.skyline {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 9.5rem;
+}
+.truck {
+  position: relative;
+  inline-size: min(24rem, 84vw);
+  margin-block-end: -1.5rem;
+}
+.ground {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  inline-size: 100%;
+  min-block-size: 10rem;
+  padding: 3rem max(var(--gutter), (100vw - var(--page)) / 2 + var(--gutter)) calc(var(--space-5) + env(safe-area-inset-bottom));
+  background: var(--night);
+  z-index: -1;
+}
+.footer {
+  isolation: isolate;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.ground nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+.ground a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  font-weight: 700;
+}
+.ground a:focus-visible {
+  outline-color: var(--marigold);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The truck pulls away as the page ends. */
+  @supports (animation-timeline: view()) {
+    .truck {
+      animation: leave linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+@keyframes leave {
+  from {
+    transform: scale(1.35) translateY(-4%);
+  }
+  to {
+    transform: none;
+  }
+}

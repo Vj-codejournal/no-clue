@@ -1,0 +1,117 @@
+.button {
+  --face: var(--orange);
+  --text: var(--night);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--tap);
+  padding: 0.5rem 1.125rem 0.4rem;
+  border: var(--ink) solid var(--night);
+  border-radius: var(--radius-full);
+  background: var(--face);
+  /* The jelly shine: a light band near the top edge. */
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0.25rem,
+    rgb(255 255 255 / 0.5) 0.25rem,
+    rgb(255 255 255 / 0.12) 48%,
+    transparent 48%
+  );
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--drop-sm);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform var(--fast) var(--out), box-shadow var(--fast) var(--out);
+}
+
+.lg {
+  min-block-size: 3.5rem;
+  padding: 0.7rem 1.75rem 0.55rem;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  border-width: var(--ink-thick);
+  box-shadow: var(--drop);
+}
+
+.wide {
+  inline-size: 100%;
+}
+
+.lime {
+  --face: var(--lime);
+}
+.paper {
+  --face: var(--paper);
+}
+.night {
+  --face: var(--night);
+  --text: var(--cream);
+  background-image: none;
+}
+.quiet {
+  --face: transparent;
+  background-image: none;
+  box-shadow: none;
+  border-color: currentcolor;
+  color: inherit;
+}
+
+.button:active {
+  transform: translateY(0.25rem) scale(0.985);
+  box-shadow: 0 0 0 var(--night);
+}
+.quiet:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .button:hover:not(:active, :disabled) {
+    transform: translateY(-0.125rem);
+    box-shadow: 0 0.5rem 0 var(--night);
+  }
+  .quiet:hover:not(:active, :disabled) {
+    box-shadow: none;
+    background: rgb(29 18 51 / 0.1);
+  }
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--night);
+}
+
+.button:disabled {
+  --face: #cfc6b4;
+  --text: var(--night);
+  background-image: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.label {
+  min-inline-size: 0;
+}
+
+.spinner {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  flex: none;
+  border: 3px solid currentcolor;
+  border-inline-start-color: transparent;
+  border-radius: 50%;
+  animation: turn 700ms linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

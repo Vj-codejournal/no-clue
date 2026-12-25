@@ -1,0 +1,22 @@
+.skip {
+  position: fixed;
+  z-index: 40;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--marigold);
+  font-weight: 700;
+}
+.skip:not(:focus) {
+  transform: translateY(-200%);
+}
+.main {
+  display: block;
+  outline: none;
+  box-shadow: none;
+}
+.wait {
+  padding: var(--space-6) var(--gutter);
+  background: var(--lime);
+}

@@ -1,0 +1,258 @@
+.frame {
+  --z: 1.85;
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1.08;
+  border: var(--ink-thick) solid var(--night);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 40%, #6d3196, var(--purple-deep) 75%);
+  overflow: hidden;
+  container-type: size;
+}
+.frame[data-whole] {
+  --z: 0.8;
+}
+/*
+ * The world is as wide as the frame. Moving it puts the point (--cx, --cy) in
+ * the middle of the frame, then --z zooms in on it.
+ */
+.world {
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  inline-size: 100cqw;
+  aspect-ratio: 396 / 530;
+  transform-origin: 0 0;
+  transform: translate(
+      calc(50cqw - var(--cx) * var(--z) * 100cqw),
+      calc(50cqh - var(--cy) * var(--z) * 100cqw * 530 / 396)
+    )
+    scale(var(--z));
+  transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.land,
+.route {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.route path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.edge {
+  stroke: var(--night);
+  stroke-width: 8.5;
+}
+.road {
+  stroke: #7a45a6;
+  stroke-width: 5.5;
+}
+.done {
+  stroke: var(--orange);
+  stroke-width: 5.5;
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dashes {
+  stroke: var(--cream);
+  stroke-width: 0.9;
+  stroke-dasharray: 2.5 4;
+}
+
+/* As big as the world, so moving it by percent places its corner on the city. */
+.place {
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--x), var(--y));
+  pointer-events: none;
+}
+.pin,
+.car {
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  /* Pins and the auto keep their size when the map zooms. */
+  transform: scale(calc(1 / var(--z)));
+  transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pin i {
+  position: absolute;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: -0.5rem;
+  border: var(--ink) solid var(--night);
+  border-radius: 50%;
+  background: var(--cream);
+}
+.pin b {
+  position: absolute;
+  inset-block-start: -0.7rem;
+  padding: 0.15rem 0.5rem 0;
+  border-radius: var(--radius-full);
+  background: var(--night);
+  color: var(--cream);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+[data-side='right'] b {
+  left: 0.85rem;
+}
+[data-side='left'] b {
+  right: 0.85rem;
+}
+[data-state='visited'] i {
+  background: var(--lime);
+}
+[data-state='visited'] i::after {
+  content: '';
+  position: absolute;
+  inset: 0.12rem 0.2rem 0.24rem;
+  border: solid var(--night);
+  border-width: 0 0 2.5px 2.5px;
+  rotate: -45deg;
+}
+[data-state='current'] i {
+  background: var(--orange);
+}
+[data-state='current'] b {
+  background: var(--orange);
+  color: var(--night);
+}
+/* Below the pin, because the auto stands on it. */
+[data-state='current'] .pin b {
+  inset-block-start: 0.6rem;
+  inset-inline: 0 auto;
+  translate: -50% 0;
+}
+[data-next] i {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  margin: -0.6875rem;
+  background: var(--pink);
+}
+[data-next] b {
+  background: var(--pink);
+  color: var(--night);
+  outline: 2px solid var(--night);
+}
+[data-next][data-side='right'] b {
+  left: 1.05rem;
+}
+[data-next][data-side='left'] b {
+  right: 1.05rem;
+}
+[data-picked] b {
+  background: var(--marigold);
+  color: var(--night);
+  outline: 2px solid var(--night);
+}
+[data-next],
+[data-picked] {
+  z-index: 1;
+}
+/* From far away the names would sit on top of each other. */
+.frame[data-whole] .place:not([data-state='current'], [data-next], [data-picked]) b {
+  display: none;
+}
+
+.place[data-auto] {
+  z-index: 2;
+  transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hop {
+  display: block;
+}
+.car img {
+  position: absolute;
+  inline-size: 4.25rem;
+  block-size: auto;
+  max-inline-size: none;
+  inset-block-end: -0.5rem;
+  left: -2.125rem;
+}
+.car img[data-flip] {
+  scale: -1 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hop {
+    animation: hop 1.1s ease-in-out;
+  }
+  .car img {
+    animation: idle 0.5s ease-in-out infinite alternate;
+  }
+  [data-next] i::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 3px solid var(--pink);
+    animation: ring 1.6s ease-out infinite;
+  }
+}
+@keyframes hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateY(-1.1rem) rotate(-7deg);
+  }
+  42% {
+    transform: translateY(0) rotate(3deg) scale(1.05, 0.94);
+  }
+  62% {
+    transform: translateY(-0.7rem) rotate(-4deg);
+  }
+  84% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+}
+@keyframes idle {
+  to {
+    transform: translateY(-1.5px) scale(0.99, 1.015);
+  }
+}
+@keyframes ring {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@container (min-width: 34rem) {
+  .pin b {
+    font-size: 0.875rem;
+  }
+  .car img {
+    inline-size: 5.5rem;
+    left: -2.75rem;
+  }
+}
+@media (min-width: 60rem) {
+  .frame {
+    --z: 1.5;
+    aspect-ratio: 1 / 1.06;
+  }
+  .frame[data-whole] {
+    --z: 0.76;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world,
+  .pin,
+  .car,
+  .done,
+  .place[data-auto] {
+    transition: none;
+  }
+}

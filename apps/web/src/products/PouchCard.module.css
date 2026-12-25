@@ -1,0 +1,218 @@
+.card {
+  --colour: var(--orange);
+  --ray: #ff9443;
+  perspective: 75rem;
+  container-type: inline-size;
+}
+.card[data-flavour='currant'] {
+  --colour: #5b2488;
+  --ray: #7436a8;
+}
+.card[data-flavour='lychee'] {
+  --colour: var(--teal);
+  --ray: #12a598;
+}
+.sheet {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.4, 0.1, 0.2, 1.15);
+}
+.card[data-open] .sheet {
+  transform: rotateY(180deg);
+}
+.front,
+.back {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: var(--ink-thick) solid var(--night);
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  box-shadow: 0 0.5rem 0 var(--night);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.back {
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  transform: rotateY(180deg);
+}
+
+/* ---------- front ---------- */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  block-size: 17.5rem;
+  border-radius: calc(var(--radius-lg) - var(--ink-thick)) calc(var(--radius-lg) - var(--ink-thick)) 0 0;
+  border-block-end: var(--ink-thick) solid var(--night);
+  background: var(--colour);
+  overflow: hidden;
+}
+.stage > * {
+  grid-area: 1 / 1;
+}
+.rays {
+  place-self: center;
+  inline-size: 46rem;
+  aspect-ratio: 1;
+  flex: none;
+  margin: -14rem;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--ray) 0 9deg, transparent 9deg 18deg);
+}
+.pouch {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  margin-block-end: 0.75rem;
+  transform-origin: 50% 100%;
+}
+.pouch:focus-visible {
+  border-radius: var(--radius-md);
+}
+.pouch img {
+  inline-size: auto;
+  block-size: 15.75rem;
+  transform-origin: 50% 100%;
+}
+.jhola {
+  position: relative;
+  inline-size: 12.75rem;
+  margin-block-end: 0.5rem;
+}
+.shop {
+  position: relative;
+  inline-size: 13.75rem;
+  margin-block-end: 0.25rem;
+}
+.words {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+}
+.words h3 {
+  font-size: 2.5rem;
+  letter-spacing: -0.02em;
+}
+.line,
+.added {
+  flex: 1;
+  min-block-size: 3.5rem;
+  margin-block-start: 0.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.added {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.added strong {
+  color: var(--red-deep);
+  font-size: var(--text-lg);
+}
+.price {
+  margin-block: var(--space-2) var(--space-3);
+  font-weight: 600;
+}
+.price strong {
+  margin-inline-end: 0.2em;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.turn {
+  min-block-size: var(--tap);
+  margin-block-start: var(--space-2);
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* ---------- back ---------- */
+.back h3 {
+  font-size: 1.75rem;
+}
+.back dl {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  margin-block: var(--space-3);
+}
+.back dt {
+  font-weight: 800;
+}
+.back dd {
+  line-height: 1.35;
+}
+.six {
+  display: flex;
+  gap: 0.15rem;
+  margin-block: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--colour);
+}
+.six img {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 4.25rem;
+  object-fit: contain;
+}
+.backActions {
+  display: grid;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rays {
+    animation: turn 50s linear infinite;
+  }
+  .pouch img {
+    animation: squish 1.9s ease-in-out infinite;
+  }
+  .card[data-onscreen='false'] :is(.rays, .pouch img) {
+    animation-play-state: paused;
+  }
+  .card[data-flavour='currant'] .pouch img {
+    animation-delay: -0.6s;
+  }
+  .card[data-flavour='lychee'] .pouch img {
+    animation-delay: -1.2s;
+  }
+  .pouch:active {
+    transform: scale(1.08, 0.88);
+  }
+  .pouch {
+    transition: transform var(--medium) var(--spring);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition: none;
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes squish {
+  0%,
+  100% {
+    transform: scale(1.03, 0.96);
+  }
+  50% {
+    transform: scale(0.985, 1.025) rotate(1.2deg);
+  }
+}

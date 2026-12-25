@@ -1,0 +1,119 @@
+.page {
+  min-block-size: 70svh;
+  padding-block: var(--space-7);
+  background: var(--marigold);
+}
+.inner {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.page h1 {
+  font-size: var(--text-2xl);
+}
+.columns {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+  margin-block-start: var(--space-4);
+}
+.cart ul {
+  display: grid;
+  gap: var(--space-3);
+}
+.cart li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: var(--ink) solid var(--night);
+  border-radius: var(--radius-md);
+  background: var(--cream);
+}
+.cart li img {
+  inline-size: 3rem;
+  block-size: auto;
+}
+.cart li h2 {
+  font-size: var(--text-lg);
+}
+.cart li p {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.cart li[data-sold-out] img {
+  filter: grayscale(1);
+}
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block: var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.total strong {
+  font-size: 2rem;
+  font-weight: 800;
+}
+.pay {
+  padding: var(--space-4);
+  border: var(--ink) dashed var(--night);
+  border-radius: var(--radius-md);
+}
+.pay h2,
+.form h2 {
+  font-size: var(--text-lg);
+}
+.pay p {
+  margin-block-start: var(--space-1);
+  font-weight: 600;
+}
+.form {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-4);
+  border: var(--ink-thick) solid var(--night);
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  box-shadow: 0 0.5rem 0 var(--night);
+}
+.form h2 {
+  margin-block-end: var(--space-3);
+  font-size: var(--text-xl);
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-3);
+}
+.problem {
+  min-block-size: 1.5rem;
+  color: var(--red-deep);
+  font-weight: 700;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+.empty p {
+  margin-block-end: var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.goat {
+  inline-size: 13rem;
+}
+@media (min-width: 60rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .form {
+    padding: var(--space-5);
+  }
+}

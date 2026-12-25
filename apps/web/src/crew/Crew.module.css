@@ -1,0 +1,131 @@
+.page {
+  min-block-size: 75svh;
+  padding-block: var(--space-6) var(--space-7);
+  background: var(--cream);
+}
+.inner {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.page h1 {
+  font-size: var(--text-xl);
+}
+.signIn {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 24rem;
+  margin: var(--space-6) auto 0;
+}
+.top,
+.summary,
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-block: var(--space-4) var(--space-5);
+  border-block-end: var(--ink) solid var(--night);
+  overflow-x: auto;
+}
+.tabs button {
+  min-block-size: var(--tap);
+  padding: 0.4rem 1rem 0.3rem;
+  border: var(--ink) solid transparent;
+  border-block-end: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tabs button:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+.tabs [aria-current] {
+  border-color: var(--night);
+  background: var(--marigold);
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0 var(--space-4);
+}
+.summary {
+  margin-block-end: var(--space-3);
+  font-weight: 700;
+}
+.rows {
+  display: grid;
+  gap: var(--space-3);
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4);
+  border: var(--ink) solid var(--night);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+.row h2 {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+.row address {
+  font-style: normal;
+}
+.row address strong {
+  display: block;
+}
+.row address a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  font-weight: 700;
+}
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem 0.1rem;
+  border: 2px solid var(--night);
+  border-radius: var(--radius-full);
+  background: var(--marigold);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+.tag:is([data-tone='paid'], [data-tone='approved'], [data-tone='delivered']) {
+  background: var(--lime);
+}
+.tag[data-tone='shipped'] {
+  background: var(--pink);
+}
+.tag:is([data-tone='cancelled'], [data-tone='rejected']) {
+  background: #e4dcc9;
+}
+.decide,
+.stop,
+.block {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-6);
+}
+.pager {
+  margin-block-start: var(--space-4);
+}

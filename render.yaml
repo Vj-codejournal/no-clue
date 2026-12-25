@@ -1,0 +1,26 @@
+# One-click hosting on Render (https://render.com): the site and its Postgres.
+# Both plans below are paid. Render's current plans: https://render.com/docs/compute-plans
+databases:
+  - name: noklu-db
+    plan: basic-256mb
+    region: singapore
+    ipAllowList: [] # Only the site can reach it.
+
+services:
+  - type: web
+    name: noklu-bharat-yatra
+    runtime: docker
+    region: singapore
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: noklu-db, property: connectionString }
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false # Render asks for it. 12 characters or more.
+      - key: STARTING_PREORDERS
+        value: '0'
+      - key: TRUST_PROXY
+        value: '1'

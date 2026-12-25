@@ -1,0 +1,119 @@
+.form {
+  display: grid;
+  gap: var(--space-2);
+}
+.form label {
+  font-weight: 700;
+}
+.bubble {
+  position: relative;
+  border: var(--ink-thick) solid var(--night);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+/* The tail points up at the open chest. */
+.bubble::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -0.875rem;
+  inset-inline-start: 50%;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: solid var(--night);
+  border-width: var(--ink-thick) 0 0 var(--ink-thick);
+  background: var(--paper);
+  rotate: 45deg;
+}
+.bubble textarea {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  padding: 0.75rem 0.9rem 0.5rem;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  resize: none;
+}
+.bubble textarea::placeholder {
+  color: var(--night-soft);
+  font-weight: 600;
+  opacity: 1;
+}
+.bubble textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.bubble:focus-within {
+  box-shadow: 0 0 0 4px var(--marigold);
+}
+/* A jelly tube that fills up as you type. */
+.meter {
+  display: block;
+  block-size: 0.875rem;
+  margin: 0 0.75rem 0.75rem;
+  border: 2.5px solid var(--night);
+  border-radius: var(--radius-full);
+  background: var(--cream);
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #e9f78f 0 30%, var(--lime) 30%);
+  transform: translateX(calc((var(--used) - 1) * 100%));
+  transition: transform var(--medium) var(--spring);
+}
+.meter[data-over] i {
+  background: var(--red);
+}
+.left {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.left[data-over] {
+  color: var(--red-deep);
+  font-weight: 800;
+}
+.problem {
+  color: var(--red-deep);
+  font-weight: 700;
+}
+.problem:empty {
+  display: none;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.actions > :last-child {
+  flex: 1 0 auto;
+}
+.idea {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.idea img {
+  inline-size: 1.75rem;
+  block-size: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .idea img {
+    animation: tumble 520ms var(--out);
+  }
+}
+@keyframes tumble {
+  from {
+    transform: translateY(-0.75rem) rotate(-320deg);
+  }
+}

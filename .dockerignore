@@ -1,0 +1,11 @@
+.git
+.github
+.data
+.env*
+**/node_modules
+**/dist
+**/dist-demo
+e2e
+playwright-report
+test-results
+*.md

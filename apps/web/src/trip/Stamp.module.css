@@ -1,0 +1,11 @@
+.stamp {
+  position: relative;
+  display: block;
+}
+.postmark {
+  position: absolute;
+  inset-block-start: 34%;
+  inset-inline-start: 18%;
+  inline-size: 88%;
+  rotate: -14deg;
+}

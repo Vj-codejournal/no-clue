@@ -1,0 +1,408 @@
+.header {
+  position: sticky;
+  z-index: 20;
+  inset-block-start: 0;
+  background: var(--night);
+  color: var(--cream);
+  /* The rider's box is as wide as the bar and moves with it, past the right edge. */
+  overflow: clip visible;
+}
+.bar {
+  display: grid;
+  grid-template: 'logo count links' 3rem 'progress progress progress' 4.75rem / auto 1fr auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  max-inline-size: var(--page);
+  margin-inline: auto;
+  padding: 0.25rem max(var(--gutter), env(safe-area-inset-right)) 0.25rem max(var(--gutter), env(safe-area-inset-left));
+}
+.logo {
+  grid-area: logo;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  transition: transform var(--medium) var(--spring);
+}
+/* The middle band of the round logo, so its lettering is big enough to read here. */
+.logo img {
+  inline-size: 5.75rem;
+  block-size: 2.625rem;
+  border-radius: 0.875rem;
+  background: var(--brand-green);
+  object-fit: cover;
+}
+.logo:hover {
+  transform: rotate(-3deg) scale(1.05);
+}
+.count {
+  grid-area: count;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+.count strong {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+.links {
+  grid-area: links;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.mine {
+  display: none;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding-inline: var(--space-2);
+  font-weight: 700;
+}
+.cart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+}
+.cart svg {
+  inline-size: 2.125rem;
+  block-size: 2.125rem;
+  overflow: visible;
+}
+.cart path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.handle {
+  fill: none;
+  stroke: var(--marigold);
+  stroke-width: 3;
+}
+.bag {
+  fill: var(--red);
+  stroke: var(--cream);
+  stroke-width: 2;
+}
+.trim {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2;
+}
+.badge {
+  position: absolute;
+  inset-block-start: -0.125rem;
+  inset-inline-end: -0.25rem;
+  min-inline-size: 1.375rem;
+  padding-inline: 0.25rem;
+  border: 2px solid var(--night);
+  border-radius: var(--radius-full);
+  background: var(--lime);
+  color: var(--night);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.progress {
+  grid-area: progress;
+  min-inline-size: 0;
+}
+.toggle {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.toggle:focus-visible,
+.logo:focus-visible,
+.cart:focus-visible,
+.mine:focus-visible {
+  outline-color: var(--marigold);
+  box-shadow: none;
+}
+.spoken {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The scale starts at the left edge and ends under the last chest. */
+.track {
+  position: relative;
+  display: block;
+  block-size: 3.25rem;
+  margin-inline: 0.25rem 1.125rem;
+}
+.tube {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline: 0 -0.75rem;
+  block-size: 1.125rem;
+  border: 2.5px solid var(--cream);
+  border-radius: var(--radius-full);
+  background: var(--purple-deep);
+  overflow: hidden;
+}
+/* The jelly slides in from the left, so its round end keeps its shape. */
+.jelly {
+  position: absolute;
+  inset: 0 0.75rem 0 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #e9f78f 0 22%, var(--lime) 22% 68%, var(--lime-deep) 68%);
+  transform: translateX(calc((var(--fill) - 1) * 100%));
+  transition: transform 1.2s var(--spring);
+}
+[dir='rtl'] .jelly {
+  transform: translateX(calc((1 - var(--fill)) * 100%));
+}
+.rider {
+  /* Its box reaches past the bar, over the cart. */
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  transform: translateX(calc(var(--fill) * 100%));
+  transition: transform 1.2s var(--spring);
+}
+.auto {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: -0.125rem;
+  /* Its back wheel is on the tip of the jelly. */
+  inset-inline-start: -0.75rem;
+  inline-size: 2.5rem;
+}
+/* It drives for a moment after each new order, then rests. */
+.auto img {
+  animation-iteration-count: 9;
+}
+
+.node {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  left: var(--at);
+  display: grid;
+  justify-items: center;
+  inline-size: 3.5rem;
+  margin-inline-start: -1.75rem;
+}
+.node img {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  object-fit: contain;
+}
+.node[data-state='hit'] img {
+  block-size: 2.125rem;
+  inline-size: 2.125rem;
+  margin-block: -0.375rem 0;
+}
+.node[data-state='ahead'] img {
+  filter: saturate(0.35) brightness(0.72);
+}
+.target {
+  margin-block-start: 0.1rem;
+  padding: 0.1rem 0.4rem 0;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.node[data-state='hit'] .target {
+  color: var(--lime);
+}
+.node[data-state='active'] .target {
+  background: var(--marigold);
+  color: var(--night);
+  font-weight: 800;
+}
+.reward {
+  display: none;
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  margin-block-start: 0.1rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+.next strong {
+  color: var(--marigold);
+  font-weight: 800;
+}
+.chevron {
+  inline-size: 0.75rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--medium) var(--out);
+}
+.toggle[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+/* The canopy fringe hangs over the page like the edge of an auto's roof. */
+.fringe {
+  --tile: 19rem;
+  position: absolute;
+  inset-block-start: calc(100% - 1px);
+  inset-inline: 0;
+}
+.panel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  max-block-size: calc(100dvh - var(--header));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5) var(--gutter);
+  background: var(--night);
+  border-block-end: var(--ink-thick) solid var(--orange);
+}
+.panel[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .count strong {
+    animation: bump 600ms var(--spring);
+  }
+  .badge {
+    animation: bump 500ms var(--spring);
+  }
+  .node[data-state='active'] img {
+    animation: rattle 2.4s ease-in-out infinite;
+  }
+  .panel {
+    animation: open var(--medium) var(--out);
+  }
+}
+@keyframes bump {
+  from {
+    transform: scale(1.7);
+  }
+}
+@keyframes rattle {
+  0%,
+  78%,
+  100% {
+    transform: none;
+  }
+  82% {
+    transform: rotate(-10deg) translateY(-2px);
+  }
+  88% {
+    transform: rotate(9deg);
+  }
+  94% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .count strong {
+    font-size: 1.25rem;
+  }
+  .target {
+    padding-inline: 0.2rem;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .bar {
+    grid-template: 'logo progress count links' 7.25rem / auto 1fr auto auto;
+    column-gap: var(--space-5);
+  }
+  .logo img {
+    inline-size: 8.25rem;
+    block-size: 3.75rem;
+    border-radius: 1.25rem;
+  }
+  .count {
+    display: grid;
+    justify-items: center;
+  }
+  .count strong {
+    font-size: 2.25rem;
+  }
+  .mine {
+    display: flex;
+  }
+  .toggle {
+    display: grid;
+  }
+  .next {
+    grid-row: 1;
+    margin-block: 0 0.125rem;
+    font-size: var(--text-sm);
+  }
+  .node img {
+    inline-size: 2.125rem;
+    block-size: 2.125rem;
+  }
+  .node[data-state='hit'] img {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+  .tube {
+    inset-block-start: 1.25rem;
+  }
+  .auto {
+    inset-block-start: -0.25rem;
+    inline-size: 3.25rem;
+  }
+  .track {
+    block-size: 4.5rem;
+    margin-inline: 1.5rem 3rem;
+  }
+  .node {
+    inline-size: 7rem;
+    margin-inline-start: -3.5rem;
+  }
+  .target {
+    font-size: var(--text-xs);
+  }
+  .reward {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 60rem) and (max-width: 80rem) {
+  .reward {
+    inline-size: 5.25rem;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .bar {
+    grid-template-rows: 8rem;
+  }
+}

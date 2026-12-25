@@ -1,0 +1,28 @@
+# The whole site with its database on one computer:
+#   ADMIN_PASSWORD=... SESSION_SECRET=$(openssl rand -hex 32) docker compose up --build
+services:
+  site:
+    build: .
+    ports: ['8787:8787']
+    environment:
+      DATABASE_URL: postgres://noklu:noklu@db:5432/noklu
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?choose a crew password of 12 characters or more}
+      SESSION_SECRET: ${SESSION_SECRET:?set it to 32 random characters or more}
+      STARTING_PREORDERS: ${STARTING_PREORDERS:-0}
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    # Only reachable from the site's container, so the simple password stays inside.
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: noklu
+      POSTGRES_PASSWORD: noklu
+      POSTGRES_DB: noklu
+    volumes: ['data:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U noklu']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  data:

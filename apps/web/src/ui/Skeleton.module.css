@@ -1,0 +1,16 @@
+.skeleton {
+  block-size: var(--height);
+  border: var(--ink-thick) solid var(--night);
+  border-radius: var(--radius-lg);
+  background: rgb(255 250 240 / 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: breathe 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes breathe {
+  to {
+    opacity: 0.55;
+  }
+}
