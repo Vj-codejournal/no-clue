@@ -1,7 +1,7 @@
 import { ORDER_STATUSES, ORDER_TRANSITIONS, type AdminOrder, type OrderStatus } from '@by/shared';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useDeferredValue, useState } from 'react';
-import { api, isDemo } from '../api/index.ts';
+import { api, isPretend } from '../api/index.ts';
 import { keys } from '../api/queries.ts';
 import { dateTime, money, s } from '../strings.ts';
 import { problemText } from '../toast.tsx';
@@ -42,7 +42,7 @@ export function CrewOrders() {
         <>
           <div className={styles['summary']}>
             <p>{s.crew.total(data.total)}</p>
-            {!isDemo && (
+            {!isPretend && (
               <LinkButton tone="paper" href="/api/admin/orders.csv" download>
                 {s.crew.download}
               </LinkButton>

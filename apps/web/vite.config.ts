@@ -1,7 +1,9 @@
+import { copyFile, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
-/** Asks for the main font together with the page, instead of after the styles have loaded. */
+/** Asks for the two main fonts together with the page, instead of after the styles have loaded. */
 function preloadFont(): Plugin {
   let base = '/';
   return {
@@ -12,9 +14,11 @@ function preloadFont(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(_html, { bundle }) {
-        const font = Object.keys(bundle ?? {}).find((file) => /baloo-2-latin-wght-normal[^/]*\.woff2$/.test(file));
-        if (!font) return [];
-        return [{ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: base + font, crossorigin: true } }];
+        const fonts = Object.keys(bundle ?? {}).filter((file) => /(baloo-2-latin-wght|modak-latin-400)-normal[^/]*\.woff2$/.test(file));
+        return fonts.map((font) => ({
+          tag: 'link',
+          attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: base + font, crossorigin: true },
+        }));
       },
     },
   };
@@ -33,10 +37,39 @@ function describeDemo(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({
+/**
+ * The preview for GitHub Pages, which only serves files. Every page of the site
+ * gets its own copy of index.html, and any other address gets the "wrong turn" page.
+ */
+function pagesPreview(): Plugin {
+  return {
+    name: 'pages-preview',
+    transformIndexHtml: (html) =>
+      html.replace(/<title>.*?<\/title>/, `<title>NoKlu Bharat Yatra (preview)</title>\n    <meta name="robots" content="noindex">`),
+    async writeBundle({ dir }) {
+      if (!dir) return;
+      const page = join(dir, 'index.html');
+      await copyFile(page, join(dir, '404.html'));
+      for (const path of ['checkout', 'order', 'crew']) {
+        await mkdir(join(dir, path), { recursive: true });
+        await copyFile(page, join(dir, path, 'index.html'));
+      }
+    },
+  };
+}
+
+/** Where the site lives at its address. */
+const BASES: Record<string, string> = {
   // The demo is opened from a folder it doesn't choose, so its links are relative.
-  base: mode === 'demo' ? './' : '/',
-  plugins: [react(), preloadFont(), ...(mode === 'demo' ? [describeDemo()] : [])],
+  demo: './',
+  // A GitHub Pages site is in a folder named after the repository.
+  pages: process.env['PAGES_BASE'] ?? '/no-clue/',
+};
+
+export default defineConfig(({ mode }) => ({
+  base: BASES[mode] ?? '/',
+  define: { __PRETEND__: JSON.stringify(mode in BASES) },
+  plugins: [react(), preloadFont(), ...(mode === 'demo' ? [describeDemo()] : []), ...(mode === 'pages' ? [pagesPreview()] : [])],
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,

@@ -73,6 +73,14 @@ interface Doc {
   get(): Promise<{ exists: boolean; data(): unknown; metadata?: { fromCache?: boolean } }>;
   set(value: object): Promise<void>;
 }
+const SAVED = 'noklu-demo';
+const inThisBrowser: Doc = {
+  get: async () => {
+    const saved = localStorage.getItem(SAVED);
+    return { exists: saved !== null, data: () => JSON.parse(saved ?? 'null') as unknown };
+  },
+  set: async (value) => localStorage.setItem(SAVED, JSON.stringify(value)),
+};
 interface Host {
   use(name: 'db'): Promise<{ doc(path: string): Doc } | null>;
   use(name: 'user'): Promise<{ id(): Promise<string> } | null>;
@@ -106,16 +114,19 @@ async function save(): Promise<void> {
   saving = false;
 }
 
+async function onClaude(host: Host): Promise<Doc | null> {
+  const [db, user] = await Promise.all([host.use('db'), host.use('user')]);
+  return db && user ? db.doc(`data/users/${await user.id()}/noklu-demo`) : null;
+}
+
 /**
- * On claude.ai each visitor's demo is kept in their own private space, so it is
- * still there after a reload. Anywhere else it lasts until the page closes.
+ * What a visitor did is still there after a reload. On claude.ai it is kept in
+ * their own private space, anywhere else in their browser.
  */
 async function restore(): Promise<void> {
   const host = (window as unknown as { claude?: Host }).claude;
-  if (!host) return;
-  const [db, user] = await Promise.all([host.use('db'), host.use('user')]);
-  if (!db || !user) return;
-  const mine = db.doc(`data/users/${await user.id()}/noklu-demo`);
+  const mine = host ? await onClaude(host) : inThisBrowser;
+  if (!mine) return;
   const saved = await mine.get();
   // Offline, "nothing saved" may be wrong, so don't write over what could be there.
   if (!saved.exists && saved.metadata?.fromCache) return;

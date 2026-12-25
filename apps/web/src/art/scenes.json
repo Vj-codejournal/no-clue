@@ -545,8 +545,8 @@
   ]
  },
  "dividers/jelly-drip-lime": {
-  "width": 800,
-  "height": 166,
+  "width": 1600,
+  "height": 214,
   "layers": [
    {
     "id": "strip",
@@ -554,15 +554,15 @@
     "x": 0.0,
     "y": 0.0,
     "w": 100.0,
-    "h": 92.47,
+    "h": 100.0,
     "px": 50.0,
     "py": 50.0
    }
   ]
  },
  "dividers/jelly-drip-purple": {
-  "width": 800,
-  "height": 166,
+  "width": 1600,
+  "height": 214,
   "layers": [
    {
     "id": "strip",
@@ -570,7 +570,7 @@
     "x": 0.0,
     "y": 0.0,
     "w": 100.0,
-    "h": 90.36,
+    "h": 100.0,
     "px": 50.0,
     "py": 50.0
    }

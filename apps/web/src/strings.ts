@@ -62,11 +62,17 @@ export const s = {
 
   hero: {
     title: 'An auto full of jelly is crossing India',
-    body: 'Every pre-order pushes it further, from Jammu to Kanyakumari. Get your box, follow the trip and dare the crew.',
+    body: 'Every pre-order pushes Gulaabo further, from Jammu to Kanyakumari. Get your box, follow the trip and dare the crew.',
     order: (price: string) => `Pre-order, ${price}`,
     map: "Where's the auto?",
     honk: 'Honk the horn',
     scene: 'A packed auto-rickshaw with a goat on the roof and a man running to catch it.',
+  },
+
+  gate: {
+    shut: 'Phatak band hai!',
+    open: 'Chalo, chalo!',
+    press: 'Open the gate',
   },
 
   map: {
@@ -82,7 +88,12 @@ export const s = {
     replay: 'Replay the trip',
     dare: 'Dare event',
     strip: 'All 16 stops',
-    stripHint: 'Tap a stamp to find it on the map.',
+    stripHint: 'Tap a stamp to open it.',
+    open: (city: string) => `Open the ${city} stamp`,
+    find: 'Show it on the map',
+    before: 'Previous stop',
+    after: 'Next stop along',
+    number: (n: number, all: number) => `Stop ${n} of ${all}`,
     summary: (city: string, next: string | null) =>
       next ? `Map of India. The auto is in ${city} and goes to ${next} next.` : `Map of India. The auto has finished the trip in ${city}.`,
     stop: (name: string, state: string, date: string) => `${name}, ${state.toLowerCase()}, ${date}`,
@@ -149,7 +160,9 @@ export const s = {
     notYou: 'Use another order',
     wallTitle: 'The dare wall',
     wallBody: 'Dares the crew said yes to.',
-    wallEmpty: 'Nothing up here yet. Yours could be the first.',
+    wallYours: 'This spot is yours',
+    wallYoursBody: 'Every box comes with three dares. Write one, and if the crew says yes, it goes up here.',
+    wallWrite: 'Write a dare',
     by: (name: string) => `Dared by ${name}`,
     becameMilestone: (target: number) => `Milestone at ${num(target)}`,
     becameEvent: (city: string, date: string) => `Event in ${city}, ${date}`,
@@ -275,6 +288,17 @@ export const s = {
     soldOut: 'Sold out',
     markSoldOut: 'Mark sold out',
     markOnSale: 'Put back on sale',
+  },
+
+  /** Only in the builds that run without a server. */
+  pretend: {
+    notice: 'Preview: orders and numbers are pretend. Nothing is sold, and nobody gets your details.',
+    payTitle: 'This order is pretend',
+    payBody: 'Nothing is reserved, charged or sent. Feel free to make up a name, phone number and address.',
+    place: (total: string) => `Place pretend order, ${total}`,
+    newBody: 'A practice run: nothing is booked. The baraat came anyway.',
+    order: 'This order is pretend. With the phone number you typed, its number opens this page and the dare box.',
+    password: 'This is a preview, so any password works. Try "jelly".',
   },
 
   demo: {

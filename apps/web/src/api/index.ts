@@ -1,8 +1,9 @@
 import type { Api } from '@by/shared';
 import { httpApi } from './http.ts';
 
-export const isDemo = import.meta.env.MODE === 'demo';
+/** Nothing here is real: no server, no orders. */
+export const isPretend = __PRETEND__;
 
-/** The demo's stand-in is only loaded, and only shipped, in the demo build. */
+/** The stand-in is only loaded, and only shipped, in the pretend builds. */
 export const api: Api =
-  import.meta.env.MODE === 'demo' ? (await import('../demo/demoApi.ts')).demoApi : httpApi;
+  __PRETEND__ ? (await import('../demo/demoApi.ts')).demoApi : httpApi;

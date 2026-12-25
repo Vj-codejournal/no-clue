@@ -1,6 +1,7 @@
 import { ApiError, createOrderSchema, INDIAN_STATES, MAX_BOXES_PER_ORDER, type Campaign, type CreateOrderInput, type FieldCode } from '@by/shared';
 import { useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { isPretend } from '../api/index.ts';
 import { useCampaign, useCreateOrder } from '../api/queries.ts';
 import { pouches } from '../art/jelly.ts';
 import { Scene } from '../art/Scene.tsx';
@@ -89,8 +90,8 @@ function Filled({ campaign }: { campaign: Campaign }) {
             {s.checkout.total} <strong>{money(total)}</strong>
           </p>
           <div className={styles['pay']}>
-            <h2>{s.checkout.payTitle}</h2>
-            <p>{s.checkout.payBody}</p>
+            <h2>{isPretend ? s.pretend.payTitle : s.checkout.payTitle}</h2>
+            <p>{isPretend ? s.pretend.payBody : s.checkout.payBody}</p>
           </div>
         </div>
         <DetailsForm total={total} blocked={anySoldOut} items={lines.map((l) => ({ productId: l.product.id, quantity: l.quantity }))} />
@@ -175,7 +176,7 @@ function DetailsForm({ items, total, blocked }: { items: CreateOrderInput['items
         {blocked ? s.checkout.soldOut : create.error ? problemText(create.error) : ''}
       </p>
       <Button type="submit" size="lg" wide busy={create.isPending} disabled={blocked}>
-        {s.checkout.place(money(total))}
+        {isPretend ? s.pretend.place(money(total)) : s.checkout.place(money(total))}
       </Button>
     </form>
   );

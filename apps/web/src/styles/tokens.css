@@ -19,6 +19,8 @@
   --brand-green: #7eea9e;
 
   --font: 'Baloo 2 Variable', 'Baloo 2 stand-in', system-ui, sans-serif;
+  /* Headings and big numbers. It has one weight, and its small gaps close up below about 20px. */
+  --font-display: 'Modak', 'Modak extras', 'Modak stand-in', var(--font);
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-md: 1.0625rem;

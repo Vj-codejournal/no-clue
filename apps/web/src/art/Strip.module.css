@@ -1,5 +1,5 @@
 .strip {
-  --tile: clamp(26rem, 46vw, 44rem);
+  --tile: calc(clamp(26rem, 46vw, 44rem) * var(--span));
   block-size: calc(var(--tile) * var(--shape));
   overflow: clip visible;
   pointer-events: none;

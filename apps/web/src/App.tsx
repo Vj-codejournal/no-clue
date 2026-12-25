@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, type ComponentType, type ReactNode } from 'react';
 import { BrowserRouter, MemoryRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { isDemo } from './api/index.ts';
+import { isPretend } from './api/index.ts';
 import { useCampaign } from './api/queries.ts';
 import styles from './App.module.css';
 import { Header } from './header/Header.tsx';
@@ -14,12 +14,17 @@ import { Skeleton } from './ui/index.ts';
 const Checkout = lazy(() => import('./checkout/Checkout.tsx'));
 const Order = lazy(() => import('./order/Order.tsx'));
 const Crew = lazy(() => import('./crew/Crew.tsx'));
-// Written out, not isDemo, so the real site's build drops the whole branch.
+// Written out, not isPretend, so the real site's build drops the whole branch.
 const DemoControls: ComponentType | null =
-  import.meta.env.MODE === 'demo' ? lazy(() => import('./demo/DemoControls.tsx')) : null;
+  __PRETEND__ ? lazy(() => import('./demo/DemoControls.tsx')) : null;
 
 // The demo page lives at an address it can't change, so it keeps its route in memory.
-const Router: ComponentType<{ children: ReactNode }> = isDemo ? MemoryRouter : BrowserRouter;
+const Router = ({ children }: { children: ReactNode }) =>
+  import.meta.env.MODE === 'demo' ? (
+    <MemoryRouter>{children}</MemoryRouter>
+  ) : (
+    <BrowserRouter basename={import.meta.env.BASE_URL}>{children}</BrowserRouter>
+  );
 
 export function App() {
   return (
@@ -45,6 +50,7 @@ function Layout() {
       <a className={styles['skip']} href="#main">
         {s.skip}
       </a>
+      {isPretend && <p className={styles['pretend']}>{s.pretend.notice}</p>}
       <Header />
       <main id="main" ref={main} tabIndex={-1} className={styles['main']}>
         <Suspense fallback={<div className={styles['wait']}><Skeleton height="60svh" label={s.loading} /></div>}>

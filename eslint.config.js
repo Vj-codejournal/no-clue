@@ -6,7 +6,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['**/dist', '**/dist-demo', 'playwright-report', 'test-results', '.data']),
+  globalIgnores(['**/dist', '**/dist-demo', '**/dist-pages', 'playwright-report', 'test-results', '.data']),
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
@@ -26,7 +26,7 @@ export default defineConfig([
   },
   {
     // The server is the only place that talks to the database.
-    files: ['apps/web/**', 'packages/**'],
+    files: ['apps/web/src/**', 'packages/**'],
     rules: { 'no-restricted-imports': ['error', { patterns: ['@by/api', '**/apps/api/**', 'node:*', 'pg'] }] },
   },
   {

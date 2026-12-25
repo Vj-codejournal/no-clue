@@ -14,7 +14,7 @@ interface StripProps {
   className?: string | undefined;
 }
 
-/** A picture that repeats sideways to any width. */
+/** A picture that repeats sideways to any width. Most are drawn 800 units wide, and all at the same scale. */
 export function Strip({ name, motion, className }: StripProps) {
   const { width, height, layers } = scenes[name];
   const layer = layers[0];
@@ -25,7 +25,7 @@ export function Strip({ name, motion, className }: StripProps) {
       data-seen-at="edge"
       aria-hidden="true"
       className={cx(styles['strip'], motion && styles[motion], className)}
-      style={{ '--shape': (height * layer.h) / 100 / width } as CSSProperties}
+      style={{ '--span': width / 800, '--shape': (height * layer.h) / 100 / width } as CSSProperties}
     >
       <div className={styles['tiles']} style={{ backgroundImage: `url("${sceneFile(layer.src)}")` }} />
     </div>

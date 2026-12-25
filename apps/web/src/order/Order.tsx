@@ -1,6 +1,7 @@
 import type { Buyer, OrderStatus } from '@by/shared';
 import { useId, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { isPretend } from '../api/index.ts';
 import { useBuyer, useCancelOrder, useForgetBuyer } from '../api/queries.ts';
 import { Scene } from '../art/Scene.tsx';
 import { Strip } from '../art/Strip.tsx';
@@ -64,7 +65,7 @@ function Found({ buyer, fresh }: { buyer: Buyer; fresh: boolean }) {
       )}
       <div className={styles['inner']}>
         <h1>{fresh && !cancelled ? s.order.newTitle(order.firstName) : s.order.title}</h1>
-        <p className={styles['lead']}>{fresh && !cancelled ? s.order.newBody : s.order.statusLine[order.status]}</p>
+        <p className={styles['lead']}>{fresh && !cancelled ? (isPretend ? s.pretend.newBody : s.order.newBody) : s.order.statusLine[order.status]}</p>
         <div className={styles['columns']}>
           <div className={styles['card']}>
             <p className={styles['label']}>{s.order.number}</p>
@@ -74,7 +75,7 @@ function Found({ buyer, fresh }: { buyer: Buyer; fresh: boolean }) {
                 {s.order.copy}
               </Button>
             </p>
-            <p>{s.order.keep}</p>
+            <p>{isPretend ? s.pretend.order : s.order.keep}</p>
             <ul className={styles['items']}>
               {order.items.map((item) => (
                 <li key={item.productId}>

@@ -55,8 +55,9 @@
   font-weight: 700;
 }
 .total strong {
+  font-family: var(--font-display);
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 400;
 }
 .pay {
   padding: var(--space-4);

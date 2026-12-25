@@ -1,13 +1,48 @@
-/* Notes are of very different heights, so they stack in columns like on a real wall. */
+/* Notes are of very different heights, so they hang in columns like on a real wall. */
 .wall {
-  columns: 18rem 3;
-  column-gap: var(--space-5);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.wall ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .wall li {
+  inline-size: 100%;
   max-inline-size: 24rem;
-  margin-inline: auto;
   padding-block: 0.375rem var(--space-6);
-  break-inside: avoid;
+}
+/* The last thing in a short column takes all the room that is left. */
+.wall .rest {
+  flex: 1;
+  display: grid;
+}
+.filler {
+  inline-size: auto;
+  block-size: min(100%, 15rem);
+  margin: auto;
+}
+.yours {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  min-block-size: 15rem;
+  padding: var(--space-5) var(--space-4);
+  border: 0.25rem dashed var(--marigold);
+  border-radius: 1.75rem 1.25rem 2rem 1.5rem;
+  text-align: center;
+}
+.yours h3 {
+  color: var(--marigold);
+  font-size: var(--text-xl);
+}
+.yours p {
+  max-inline-size: 24rem;
+  font-weight: 600;
 }
 .wall li:nth-child(3n + 1) {
   rotate: -1.6deg;
@@ -39,6 +74,10 @@
   font-weight: 800;
   line-height: 1.15;
 }
+/* The seal sits in this corner. */
+.note[data-became] .text {
+  padding-inline-end: 3.5rem;
+}
 .by {
   margin-block-start: var(--space-2);
   font-weight: 600;
@@ -53,10 +92,6 @@
   inset-block-end: -0.75rem;
   inset-inline-end: -0.25rem;
   inline-size: 5.75rem;
-}
-.empty {
-  font-size: var(--text-lg);
-  font-weight: 700;
 }
 @media (prefers-reduced-motion: no-preference) {
   .wall li {

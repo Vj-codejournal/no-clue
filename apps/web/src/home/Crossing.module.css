@@ -1,7 +1,9 @@
 .crossing {
+  --gate: clamp(19rem, 12rem + 26vw, 34rem);
   position: relative;
-  block-size: clamp(25rem, 21rem + 18vw, 36rem);
+  block-size: calc(var(--gate) * 0.5 + 20rem);
   background: var(--purple);
+  color: var(--cream);
   overflow: clip;
 }
 .drip {
@@ -24,7 +26,7 @@
   position: absolute;
   inset-block-end: 3.5rem;
   left: 50%;
-  inline-size: clamp(20rem, 12rem + 20vw, 30rem);
+  inline-size: var(--gate);
   translate: -50% 0;
 }
 /* As wide as the page, so moving it by percent moves the auto by screen widths. */
@@ -36,18 +38,90 @@
 .auto {
   inline-size: clamp(8.5rem, 20vw, 15rem);
 }
+/* The raised arm stands on the left, so the words keep to the right of it. */
+.words {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: calc(var(--gate) * 0.5 + 3.5rem);
+  left: calc(50% - var(--gate) * 0.08);
+  inline-size: calc(var(--gate) * 0.58);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+.words p {
+  display: grid;
+  align-content: end;
+  min-block-size: 2lh;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  line-height: 1;
+}
+.press {
+  white-space: nowrap;
+}
+
+/* Wide enough for the words to stand next to the gate. */
+@media (min-width: 60rem) {
+  .crossing {
+    block-size: calc(var(--gate) * 0.5 + 18rem);
+  }
+  .gate {
+    left: 34%;
+  }
+  .words {
+    inset-block-end: 9rem;
+    left: calc(34% + var(--gate) * 0.5 + 3rem);
+    inline-size: auto;
+    inset-inline-end: var(--gutter);
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .drive {
     transform: translateX(-45%);
   }
   .crossing[data-seen] .drive {
-    transform: translateX(115%);
-    transition: transform 4.2s cubic-bezier(0.45, 0.05, 0.6, 1) 900ms;
+    animation: drive 5.4s linear both;
+  }
+  .crossing[data-seen] [data-layer='arm'] {
+    animation: lift 5.4s linear both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .drive {
     transform: translateX(8%);
+  }
+  /* All it does is start the movement. */
+  .press {
+    display: none;
+  }
+}
+@keyframes lift {
+  0%,
+  4% {
+    rotate: 0deg;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1.2);
+  }
+  24%,
+  80% {
+    rotate: -72deg;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1.25);
+  }
+  96%,
+  100% {
+    rotate: 0deg;
+  }
+}
+@keyframes drive {
+  0%,
+  17% {
+    transform: translateX(-45%);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.6, 1);
+  }
+  84%,
+  100% {
+    transform: translateX(115%);
   }
 }

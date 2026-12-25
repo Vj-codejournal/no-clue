@@ -16,7 +16,17 @@ npm run dev
 
 Open http://localhost:5173. The crew password for this run is printed in the terminal. Data is kept in `.data/`; delete that folder to start over.
 
-## Put it online
+## Show it to people: the preview on GitHub Pages
+
+GitHub Pages can only serve files, so it can't run the server or the database. It gets a **preview**: every page works, but orders, numbers and dares are pretend and stay in the visitor's own browser. A yellow bar at the top, the checkout and the order page all say so, and search engines are asked not to list it.
+
+1. Pages needs a public repository, or a paid GitHub plan for a private one.
+2. Under **Settings, Pages**, set **Source** to **GitHub Actions**.
+3. Every push to `main` now updates the preview. To start one by hand, open **Actions**, **Preview on GitHub Pages**, **Run workflow**.
+
+Any password opens the crew room in the preview.
+
+## Put it online for real
 
 The site is one Docker image and one Postgres database.
 
@@ -46,6 +56,11 @@ These are placeholders. Everything else works as it is.
 
 The seed is written to the database once, at the first start. After that, change it in the crew room or in the database.
 
+## The art
+
+- The headings are set in [Modak](https://fonts.google.com/specimen/Modak) and the text in [Baloo 2](https://fonts.google.com/specimen/Baloo+2), both under the Open Font License.
+- The auto is Gulaabo, painted from photos of the real one.
+
 ## How it is built
 
 | Folder | What is in it |
@@ -74,6 +89,7 @@ A few decisions worth knowing:
 | `npm run lint`, `npm run typecheck` | Code checks |
 | `npm test` | Rules and API tests. Set `TEST_DATABASE_URL` to run them on a real Postgres |
 | `npm run e2e` | Browser tests at phone and laptop size, with accessibility checks. `ALL_BROWSERS=1` adds Safari and Firefox |
-| `npm run build:demo` | A version that runs without a server, with buttons to jump to every state |
+| `npm run build:pages` | The preview for GitHub Pages, in `apps/web/dist-pages` |
+| `npm run build:demo` | The same preview as one page that runs from any folder |
 
 GitHub runs all of this on every push, in Chrome, Safari and Firefox, and starts the Docker setup once.

@@ -32,8 +32,8 @@ jobs:
       - name: Test the API on real Postgres
         run: npx vitest run apps/api
         env: { TEST_DATABASE_URL: 'postgres://noklu:noklu@localhost:5432/noklu' }
-      - name: Build the live demo
-        run: npm run build:demo
+      - name: Build the demo and the GitHub Pages preview
+        run: npm run build:demo && npm run build:pages
 
   browsers:
     runs-on: ubuntu-latest

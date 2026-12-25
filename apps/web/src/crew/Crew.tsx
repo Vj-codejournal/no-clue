@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
-import { api } from '../api/index.ts';
+import { api, isPretend } from '../api/index.ts';
 import { keys } from '../api/queries.ts';
 import { textOf } from '../forms.ts';
 import { s } from '../strings.ts';
@@ -40,7 +40,7 @@ function SignIn() {
   return (
     <form className={styles['signIn']} onSubmit={submit}>
       <h1>{s.crew.title}</h1>
-      <TextField label={s.crew.password} name="password" type="password" autoComplete="current-password" required error={signIn.error ? problemText(signIn.error) : undefined} />
+      <TextField label={s.crew.password} name="password" type="password" autoComplete="current-password" required hint={isPretend ? s.pretend.password : undefined} error={signIn.error ? problemText(signIn.error) : undefined} />
       <Button type="submit" size="lg" wide busy={signIn.isPending}>
         {s.crew.signIn}
       </Button>

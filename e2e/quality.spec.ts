@@ -32,6 +32,8 @@ test.describe('without motion', () => {
     await card(page, 'Lychee').getByRole('button', { name: /^Pre-order/ }).first().click();
     await page.getByRole('button', { name: 'I already ordered' }).click();
     await accessible(page);
+    await page.getByRole('button', { name: /^Mumbai,/ }).click();
+    await accessible(page);
     await page.goto('/checkout');
     await page.getByRole('button', { name: /^Place pre-order/ }).click();
     await accessible(page);

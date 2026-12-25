@@ -1,0 +1,72 @@
+.postcard {
+  inline-size: min(46rem, 100vw - 2rem);
+  background: var(--pink);
+}
+.inside {
+  display: grid;
+  gap: var(--space-4);
+}
+.stamp {
+  inline-size: min(64%, 34svh);
+  margin-inline: auto;
+  rotate: -2.5deg;
+}
+.words {
+  display: grid;
+  gap: var(--space-3);
+  align-content: center;
+}
+.kicker {
+  font-weight: 700;
+}
+.words h2 {
+  font-size: var(--text-2xl);
+}
+.date {
+  margin-block: var(--space-1) var(--space-2);
+  font-weight: 700;
+}
+.dare {
+  margin-block-start: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.turn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.arrow[data-back] {
+  scale: -1 1;
+}
+
+/* The stamp is slapped on, and the postmark follows. */
+@media (prefers-reduced-motion: no-preference) {
+  .stamp {
+    animation: slap 420ms cubic-bezier(0.4, 0, 0.5, 1.3) backwards;
+  }
+}
+@keyframes slap {
+  from {
+    transform: scale(1.7) rotate(14deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 44rem) {
+  .inside {
+    grid-template-columns: 17rem 1fr;
+    gap: var(--space-6);
+    padding: var(--space-3);
+  }
+  .stamp {
+    inline-size: 100%;
+  }
+  .words {
+    padding-inline-end: var(--space-5);
+  }
+}

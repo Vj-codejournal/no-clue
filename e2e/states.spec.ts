@@ -55,9 +55,32 @@ test('the map follows the auto, and a stamp shows its city', async ({ page }) =>
   await expect(map.getByRole('article')).toContainText('Next stop');
   await expect(map.getByRole('article')).toContainText('Pune');
   await map.getByRole('button', { name: /^Kochi, coming up/ }).click();
-  await expect(map.getByRole('article').getByRole('heading', { name: 'Kochi' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Kochi' })).toContainText('Stop 14 of 16, coming up');
+  await page.getByRole('button', { name: 'Previous stop' }).click();
+  await expect(page.getByRole('dialog', { name: 'Pondicherry' })).toBeVisible();
+  await page.getByRole('button', { name: 'Show it on the map' }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(map.getByRole('article').getByRole('heading', { name: 'Pondicherry' })).toBeInViewport();
   await map.getByRole('button', { name: 'See the whole route' }).click();
   await expect(map.getByRole('button', { name: 'Follow the auto' })).toBeVisible();
+});
+
+test('the gate opens for the auto, again on every press', async ({ page }) => {
+  await page.goto('/');
+  const gate = page.getByRole('button', { name: 'Open the gate' });
+  await gate.scrollIntoViewIfNeeded();
+  // Once on its own.
+  await expect(page.getByText('Chalo, chalo!')).toBeVisible();
+  await expect(page.getByText('Phatak band hai!')).toBeVisible({ timeout: 10_000 });
+  await gate.click();
+  await expect(page.getByText('Chalo, chalo!')).toBeVisible();
+  await expect(page.getByText('Phatak band hai!')).toBeVisible({ timeout: 10_000 });
+});
+
+test('the dare wall has a free spot that leads to the dare box', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Write a dare' }).click();
+  await expect(page.getByRole('heading', { name: 'Dare the crew' })).toBeInViewport();
 });
 
 test('the end of the road', async ({ page }) => {

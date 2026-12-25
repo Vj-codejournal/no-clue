@@ -75,7 +75,10 @@
   background: var(--paper);
 }
 .row h2 {
+  /* Names, dares and order numbers, not titles. */
+  font-family: var(--font);
   font-size: var(--text-lg);
+  font-weight: 800;
   line-height: 1.2;
 }
 .row address {

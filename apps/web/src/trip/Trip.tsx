@@ -2,6 +2,7 @@ import { tripOf, type Campaign, type Stop, type StopState } from '@by/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { longDate, s, shortDate } from '../strings.ts';
 import { Button, cx } from '../ui/index.ts';
+import { Postcard } from './Postcard.tsx';
 import { RouteMap } from './RouteMap.tsx';
 import { Stamp } from './Stamp.tsx';
 import styles from './Trip.module.css';
@@ -17,6 +18,8 @@ export function Trip({ campaign }: { campaign: Campaign }) {
   const [seen, setSeen] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const [whole, setWhole] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
+  const map = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!seen || drawn === trip.index) return;
@@ -43,6 +46,13 @@ export function Trip({ campaign }: { campaign: Campaign }) {
     return () => observer.disconnect();
   }, []);
 
+  /** The map goes to a picked city by itself, so it is there when the postcard closes. */
+  const pick = (index: number) => {
+    setPicked(index);
+    setWhole(false);
+    setOpen(index);
+  };
+
   const arrived = drawn === trip.index;
   const shownIndex = picked ?? Math.min(drawn + 1, last);
   const shown = campaign.stops[shownIndex];
@@ -57,6 +67,7 @@ export function Trip({ campaign }: { campaign: Campaign }) {
         <span>{s.map.count(drawn === last ? campaign.stops.length : drawn, campaign.stops.length)}</span>
       </p>
       <div className={styles['map']} ref={watch}>
+        <div ref={map} className={styles['anchor']} />
         <RouteMap
           stops={campaign.stops}
           drawn={drawn}
@@ -82,15 +93,30 @@ export function Trip({ campaign }: { campaign: Campaign }) {
           )}
         </div>
       </div>
-      <StopCard key={shown.id} stop={shown} index={shownIndex} state={stateAt(shownIndex)} next={shownIndex === drawn + 1} />
+      <StopCard
+        key={shown.id}
+        stop={shown}
+        index={shownIndex}
+        state={stateAt(shownIndex)}
+        next={shownIndex === drawn + 1}
+        onOpen={() => pick(shownIndex)}
+      />
       <StampRow
         stops={campaign.stops}
         stateAt={stateAt}
         centre={trip.index}
         picked={shownIndex}
-        onPick={(i) => {
-          setPicked(i);
-          setWhole(false);
+        onPick={pick}
+      />
+      <Postcard
+        stops={campaign.stops}
+        index={open}
+        stateAt={stateAt}
+        onGo={pick}
+        onClose={() => setOpen(null)}
+        onFind={() => {
+          setOpen(null);
+          map.current?.scrollIntoView({ block: 'start' });
         }}
       />
     </div>
@@ -100,10 +126,19 @@ export function Trip({ campaign }: { campaign: Campaign }) {
 const stateWord = (state: StopState) => s.map[state];
 
 /** The callout: the next city, or whichever stamp was tapped. */
-function StopCard({ stop, index, state, next }: { stop: Stop; index: number; state: StopState; next: boolean }) {
+interface StopCardProps {
+  stop: Stop;
+  index: number;
+  state: StopState;
+  next: boolean;
+  onOpen: () => void;
+}
+function StopCard({ stop, index, state, next, onOpen }: StopCardProps) {
   return (
     <article className={styles['card']} data-state={state} aria-live="polite">
-      <Stamp id={stop.id} visited={state === 'visited'} className={styles['cardStamp']} />
+      <button type="button" className={styles['cardStamp']} aria-label={s.map.open(stop.name)} onClick={onOpen}>
+        <Stamp id={stop.id} visited={state === 'visited'} />
+      </button>
       <div>
         <p className={styles['kicker']}>{next ? s.map.next : stateWord(state)}</p>
         <h3>{stop.name}</h3>

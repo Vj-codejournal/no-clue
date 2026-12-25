@@ -1,4 +1,5 @@
 @import '@fontsource-variable/baloo-2/wght.css';
+@import '@fontsource/modak/latin-400.css';
 @import './tokens.css';
 
 /*
@@ -21,6 +22,23 @@
   size-adjust: 90.3%;
   ascent-override: 98.7%;
   descent-override: 23.9%;
+  line-gap-override: 0%;
+}
+
+/* The rupee sign and the honk. Modak's whole Hindi file is 141 kB, these few letters are 3. */
+@font-face {
+  font-family: 'Modak extras';
+  src: url('./fonts/modak-rupee-honk.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+20B9, U+0902, U+092A, U+094B;
+}
+/* The same for Modak, which sets the headings. */
+@font-face {
+  font-family: 'Modak stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'), local('Liberation Sans Bold');
+  size-adjust: 97.4%;
+  ascent-override: 102%;
+  descent-override: 52.6%;
   line-gap-override: 0%;
 }
 
@@ -68,8 +86,9 @@ ol {
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
   line-height: 1.02;
-  font-weight: 800;
+  font-weight: 400;
   text-wrap: balance;
 }
 
